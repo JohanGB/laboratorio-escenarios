@@ -575,3 +575,15 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   sin cambiar ninguna hipótesis.
 - **Pruebas del candado solo con datos sintéticos** (`tests/test_final_divisas.py`, como
   `test_prueba_final.py`): ninguna abre los datos reales desde 2020.
+
+## 9-dic-2026 · M3 (corrida única retrospectiva)
+- Corrida única el 9-dic-2026 de 00:10 a 00:42 (hora de Colombia), sin reanudaciones; `HECHO.json`
+  con el SHA-256 de 202 archivos. El prerregistro quedó fechado antes en el commit `a5a6d17` y en
+  un comentario del PR #6 (05:09:55 UTC); la etiqueta no se pudo subir desde la sesión (el proxy no
+  lo permite): queda local y el autor la publica con un comando.
+- **Resultado, sin reinterpretar**: 5 de 6 hipótesis confirmadas (EUR, JPY, CNY, CHF, BRL); MXN
+  no confirmada. Es casi lo contrario de lo escrito antes de abrir los datos (se esperaba éxito en
+  MXN y BRL y dudas en EUR, CHF y JPY): se publica tal cual. Cuatro de los cinco éxitos tienen
+  p de Holm = 0,045, cerca del umbral; las mejoras son pequeñas (0,9 % a 2,1 %).
+- Los `.csv.gz` de resultados (57 MB) no se versionan (regla del repo, igual que la prueba final,
+  hallazgo I2 de F6): se entregaron al autor en un paquete y sus SHA-256 están en `HECHO.json`.

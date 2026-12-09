@@ -1,0 +1,15 @@
+{
+  "canasta": {
+    "USD": 0.3333333333333333,
+    "EUR": 0.3333333333333333,
+    "MXN": 0.3333333333333333
+  },
+  "sims": 10000,
+  "semilla": 20240501,
+  "hash_codigo": "a05d374c529d7a052e5ce31c73481e4217344ca9c46ec78447ec2f5285725c40",
+  "hash_entorno": "c9bf08d435a49a2c",
+  "hash_divisas_csv": "ee33ad13dbe1055f",
+  "hash_trm_csv": "b985843a1b9b5d25",
+  "hash_externas_diario_csv": "82e5f7dfd56b5ad0",
+  "hash_tasas_diarias_csv": "59efa66a2974bc80"
+}

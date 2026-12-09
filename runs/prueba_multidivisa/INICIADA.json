@@ -1,0 +1,24 @@
+{
+  "iniciada": "2026-12-09T00:10:02-05:00",
+  "etiqueta": "prerregistro-multidivisa",
+  "commit_prerregistro": "a5a6d17019fb4b1f42d376ec19bda742ff02745e",
+  "commit_etiqueta_original": "a5a6d17019fb4b1f42d376ec19bda742ff02745e",
+  "commit_head": "a5a6d17019fb4b1f42d376ec19bda742ff02745e",
+  "hash_codigo": "a05d374c529d7a052e5ce31c73481e4217344ca9c46ec78447ec2f5285725c40",
+  "hash_entorno": "c9bf08d435a49a2c",
+  "hash_divisas_csv": "ee33ad13dbe1055f",
+  "hash_trm_csv": "b985843a1b9b5d25",
+  "hash_externas_diario_csv": "82e5f7dfd56b5ad0",
+  "hash_tasas_diarias_csv": "59efa66a2974bc80",
+  "entorno": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "arch": "9.0.0",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1"
+  },
+  "reanudaciones": []
+}
