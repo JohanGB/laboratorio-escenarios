@@ -529,3 +529,16 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   `motor/ficha.hash_archivo`, igual que ya hace `hash_codigo`, solo para fichas nuevas (las viejas
   se reproducen por su etiqueta). `backtest/ejecucion.hash_archivo` NO se toca: es el del
   prerregistro de la prueba final.
+
+## 8-dic-2026 · PR aparte tras M2: hash de datos de las fichas sin depender del fin de línea
+- **Qué cambia**: `motor/ficha.hash_datos` usa la nueva `hash_contenido` (SHA-256 con CRLF→LF,
+  como `hash_codigo`). Los mismos datos dan el mismo hash de ficha en Windows y en Linux.
+- **Alcance, más estrecho que lo propuesto en M2** (lectura conservadora, regla 8): M2 hablaba de
+  normalizar `motor/ficha.hash_archivo`, pero esa función también la usan el respaldo
+  (`sha256_hecho`, que debe ser el SHA-256 literal de `HECHO.json`), `motor/datos.hash_trm` y el
+  reporte de M2. Se deja intacta y solo cambia el hash de datos de las fichas.
+- **Solo fichas nuevas**: las anteriores (p. ej. `6506dbba3261`) hashearon los bytes tal cual y se
+  reproducen en su etiqueta `corrida-<id>`. La prueba de Windows de `test_reproduccion` recalcula
+  el hash de la ficha vigente a la manera antigua; se comprobó en una copia con los datos en CRLF.
+- `backtest/ejecucion.hash_archivo` (prerregistro de la prueba final) no se toca.
+- Tres pruebas nuevas en `tests/test_ficha.py` (escritas antes del cambio; la primera falló).

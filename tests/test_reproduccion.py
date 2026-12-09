@@ -25,9 +25,9 @@ import pytest
 
 from laboratorio.motor.casos import compra_dolares as caso
 from laboratorio.motor.datos import DatosTRM
-from laboratorio.motor.ficha import (cargar, hash_archivo, hash_codigo_commit, hash_datos,
+from laboratorio.motor.ficha import (cargar, hash_archivo, hash_codigo_commit,
                                      normalizar)
-from laboratorio.motor.supuestos import Registro
+from laboratorio.motor.supuestos import Registro, canonico, sha256_texto
 
 RAIZ = Path(__file__).resolve().parents[1]
 VIGENTE = "6506dbba3261"
@@ -161,4 +161,7 @@ def test_hashes_de_archivo_de_la_ficha_vigente_con_crlf():
         assert CRLF_B not in ruta.read_bytes(), f"{nombre}: tiene CRLF y aun así su hash no coincide"
         assert _hash_en_crlf(ruta) == ficha.datos[nombre], f"{nombre}: difiere más que el fin de línea"
     if iguales == len(archivos):                            # Windows: todo coincide tal cual
-        assert hash_datos(archivos)[0] == ficha.hash_datos
+        # La ficha vigente es anterior a `hash_contenido`: su hash de datos se hizo con los bytes
+        # tal cual, así que se recalcula a esa manera (hash_datos ya no depende del fin de línea).
+        tal_cual = {n: hash_archivo(r) for n, r in sorted(archivos.items())}
+        assert sha256_texto(canonico(tal_cual)) == ficha.hash_datos
