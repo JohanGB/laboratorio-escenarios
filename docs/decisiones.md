@@ -532,7 +532,7 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
 
 ## 8-dic-2026 · M3 (borrador del prerregistro multidivisa)
 - **Solo borrador, con parada obligatoria** (prompt, M3): `docs/prerregistro_multidivisa_borrador.md`
-  con 10 preguntas abiertas. No se escribió código de evaluación, no se calcularon hashes y no se
+  con 11 preguntas abiertas (la 11, añadida con el cargador de desarrollo). No se escribió código de evaluación, no se calcularon hashes y no se
   leyó ningún dato de las divisas nuevas con fecha ≥ 2020-01-01.
 - **Lecturas por defecto (regla 8, la más conservadora)**, cada una como pregunta en la sección 11:
   - Serie evaluada X/COP (no «USD por X»): es la que importa en Colombia; se declara que su mitad
@@ -547,3 +547,8 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
     cierre, y sus cifras no pueden cambiar las hipótesis ya escritas.
 - **Expectativas escritas antes de ver nada**: éxito plausible en MXN y BRL; EUR, CHF y JPY
   (reserva o refugio) pueden no confirmar; CNY se parece a la TRM. Un resultado mixto no es fracaso.
+- **Cargador de desarrollo de las divisas nuevas** (paso 7 de M3, no depende de las respuestas):
+  `backtest/datos_divisas.cargar_desarrollo_divisa` en un módulo nuevo; corta en 2020-01-01 al
+  leer, como `cargar_desarrollo`, y rechaza USD. Pruebas con el archivo real (solo fechas y
+  conteos anteriores al corte) y con un archivo sintético que trae fechas posteriores.
+  `banda` = regímenes sin flotación (`banda_cop`, `banda`, `fijo`): provisional, pregunta 11.

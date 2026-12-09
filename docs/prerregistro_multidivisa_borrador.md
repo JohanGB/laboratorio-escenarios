@@ -278,5 +278,12 @@ prompt). Si respondes «sí», queda la lectura por defecto.
     biblioteca entre el cierre y la corrida retrospectiva? La evaluación prospectiva sí actualiza
     datos, pero en otro comando y en otra carpeta, y nunca antes de la corrida retrospectiva.
 
+11. **Qué cuenta como «banda» para LightGBM.** La variable `banda` de la TRM marca la banda
+    colombiana. Para X/COP, ¿aceptas que marque cualquier régimen sin libre flotación conocido en
+    tiempo real (banda colombiana, banda de la divisa o tipo fijo), y que el piso suizo y la
+    flotación administrada del yuan cuenten como cotización, como se decidió en M2? Ejemplo: el
+    peso mexicano antes de diciembre de 1994 cuenta como «banda»; el franco suizo de 2011 a 2015,
+    no. Ya implementado así, provisionalmente, en `backtest/datos_divisas.py`.
+
 **Parada obligatoria aquí** (prompt, M3): sin tu «sí» no se escribe el código definitivo, no se
 cierra el prerregistro y no se abre ningún dato.
