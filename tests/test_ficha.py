@@ -109,3 +109,30 @@ def test_calcular_hash_entrada_es_funcion_pura():
     a = calcular_hash_entrada("c", "d", "s", "k", 1, {"n": 1})
     assert a == calcular_hash_entrada("c", "d", "s", "k", 1, {"n": 1})
     assert a != calcular_hash_entrada("c", "d", "s", "k", None, {"n": 1})
+
+
+def test_hash_datos_no_depende_del_fin_de_linea(tmp_path):
+    """Fichas nuevas: los mismos datos dan el mismo hash en Windows (CRLF) y en Linux (LF)."""
+    lf, crlf = tmp_path / "lf.csv", tmp_path / "crlf.csv"
+    lf.write_bytes(b"fecha,trm\n2026-01-01,4000\n2026-01-02,4010\n")
+    crlf.write_bytes(b"fecha,trm\r\n2026-01-01,4000\r\n2026-01-02,4010\r\n")
+    h_lf, por_lf = hash_datos({"trm.csv": lf})
+    h_crlf, por_crlf = hash_datos({"trm.csv": crlf})
+    assert h_lf == h_crlf and por_lf == por_crlf
+
+
+def test_hash_datos_distingue_contenido_distinto(tmp_path):
+    a, b = tmp_path / "a.csv", tmp_path / "b.csv"
+    a.write_bytes(b"fecha,trm\r\n2026-01-01,4000\r\n")
+    b.write_bytes(b"fecha,trm\r\n2026-01-01,4001\r\n")
+    assert hash_datos({"x": a})[0] != hash_datos({"x": b})[0]
+
+
+def test_hash_archivo_sigue_siendo_el_sha256_de_los_bytes(tmp_path):
+    """`hash_archivo` no se normaliza: lo usan el respaldo (`sha256_hecho`) y el motor, y debe
+    seguir siendo el SHA-256 literal del archivo."""
+    import hashlib
+    from laboratorio.motor.ficha import hash_archivo
+    p = tmp_path / "crlf.csv"
+    p.write_bytes(b"a\r\nb\r\n")
+    assert hash_archivo(p) == hashlib.sha256(b"a\r\nb\r\n").hexdigest()
