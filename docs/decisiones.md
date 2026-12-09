@@ -529,3 +529,21 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   `motor/ficha.hash_archivo`, igual que ya hace `hash_codigo`, solo para fichas nuevas (las viejas
   se reproducen por su etiqueta). `backtest/ejecucion.hash_archivo` NO se toca: es el del
   prerregistro de la prueba final.
+
+## 8-dic-2026 · M3 (borrador del prerregistro multidivisa)
+- **Solo borrador, con parada obligatoria** (prompt, M3): `docs/prerregistro_multidivisa_borrador.md`
+  con 10 preguntas abiertas. No se escribió código de evaluación, no se calcularon hashes y no se
+  leyó ningún dato de las divisas nuevas con fecha ≥ 2020-01-01.
+- **Lecturas por defecto (regla 8, la más conservadora)**, cada una como pregunta en la sección 11:
+  - Serie evaluada X/COP (no «USD por X»): es la que importa en Colombia; se declara que su mitad
+    (la TRM 2020-2026) ya se vio.
+  - Historia completa con bandas, igual que la prueba final con la TRM: empezar cada divisa en su
+    flotación sería una elección nueva por divisa. El costo (deriva de la banda, F5b) se declara.
+  - Mismas 14 variables de LightGBM, sin variables propias por divisa.
+  - Familia de seis pruebas a h = 1 con Holm propio, separada de la de la prueba final.
+  - Sin hipótesis a 5, 21 y 63 días (en la TRM ninguna se confirmó): solo descriptivos.
+  - Sellos semanales; primera evaluación prospectiva a 63 días con ≥ 40 sellos vencidos.
+  - El desarrollo de las seis divisas (< 2020) se corre después de las respuestas y antes del
+    cierre, y sus cifras no pueden cambiar las hipótesis ya escritas.
+- **Expectativas escritas antes de ver nada**: éxito plausible en MXN y BRL; EUR, CHF y JPY
+  (reserva o refugio) pueden no confirmar; CNY se parece a la TRM. Un resultado mixto no es fracaso.
