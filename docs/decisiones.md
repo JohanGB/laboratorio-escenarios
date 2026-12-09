@@ -529,3 +529,61 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   `motor/ficha.hash_archivo`, igual que ya hace `hash_codigo`, solo para fichas nuevas (las viejas
   se reproducen por su etiqueta). `backtest/ejecucion.hash_archivo` NO se toca: es el del
   prerregistro de la prueba final.
+
+## 8-dic-2026 · M3 (borrador del prerregistro multidivisa)
+- **Solo borrador, con parada obligatoria** (prompt, M3): `docs/prerregistro_multidivisa_borrador.md`
+  con 11 preguntas abiertas (la 11, añadida con el cargador de desarrollo). No se escribió código de evaluación, no se calcularon hashes y no se
+  leyó ningún dato de las divisas nuevas con fecha ≥ 2020-01-01.
+- **Lecturas por defecto (regla 8, la más conservadora)**, cada una como pregunta en la sección 11:
+  - Serie evaluada X/COP (no «USD por X»): es la que importa en Colombia; se declara que su mitad
+    (la TRM 2020-2026) ya se vio.
+  - Historia completa con bandas, igual que la prueba final con la TRM: empezar cada divisa en su
+    flotación sería una elección nueva por divisa. El costo (deriva de la banda, F5b) se declara.
+  - Mismas 14 variables de LightGBM, sin variables propias por divisa.
+  - Familia de seis pruebas a h = 1 con Holm propio, separada de la de la prueba final.
+  - Sin hipótesis a 5, 21 y 63 días (en la TRM ninguna se confirmó): solo descriptivos.
+  - Sellos semanales; primera evaluación prospectiva a 63 días con ≥ 40 sellos vencidos.
+  - El desarrollo de las seis divisas (< 2020) se corre después de las respuestas y antes del
+    cierre, y sus cifras no pueden cambiar las hipótesis ya escritas.
+- **Expectativas escritas antes de ver nada**: éxito plausible en MXN y BRL; EUR, CHF y JPY
+  (reserva o refugio) pueden no confirmar; CNY se parece a la TRM. Un resultado mixto no es fracaso.
+- **Cargador de desarrollo de las divisas nuevas** (paso 7 de M3, no depende de las respuestas):
+  `backtest/datos_divisas.cargar_desarrollo_divisa` en un módulo nuevo; corta en 2020-01-01 al
+  leer, como `cargar_desarrollo`, y rechaza USD. Pruebas con el archivo real (solo fechas y
+  conteos anteriores al corte) y con un archivo sintético que trae fechas posteriores.
+  `banda` = regímenes sin flotación (`banda_cop`, `banda`, `fijo`): provisional, pregunta 11.
+
+## 8-dic-2026 · M3 (respuestas del autor, código y cierre del prerregistro multidivisa)
+- **Respuestas**: «sí» a las 11 preguntas; donde hubiera duda, «la opción más sólida». Quedan todas
+  las lecturas por defecto del borrador.
+- **Entorno de la corrida (decisión tomada con esa indicación)**: se cierra y se corre en el entorno
+  en la nube de la sesión (Linux, Python 3.13.18; versiones exactas en
+  `requirements-prueba-multidivisa.txt`). Motivo: cerrar y correr en el mismo entorno es lo único
+  que deja el candado verificable de punta a punta; cerrar aquí y correr en el PC del autor
+  rompería el hash de entorno. Costo declarado: no es el entorno de la prueba final, y los hashes
+  de `data/processed/` son los de LF (mismo contenido).
+- **Comando de sellos después de la corrida** (misma indicación): escribir `laboratorio.pronostico`
+  antes cambiaría el hash del código. Las reglas quedan fijadas en la sección 7 del prerregistro.
+- **Candado común**: las funciones de `backtest/final.py` aceptan parámetros opcionales
+  (prerregistro, etiqueta, prefijo de adendas, carpeta, archivos, paquetes). Con `None` usan las
+  constantes de la prueba final: comportamiento idéntico (sus 55 pruebas pasan sin tocarlas).
+  `backtest/final_divisas.py` las llama con las suyas; el hash de entorno suma `scikit-learn`.
+- **Canasta**: `evaluar_canasta` en `final_divisas.py`; cada origen común desde 2020 con embargo 63,
+  10.000 trayectorias, tres variantes (filtrada, sin filtrar, filtrada con bloque «mediana»).
+- **Desarrollo** (`laboratorio.backtest desarrollo_divisas`, solo < 2020) corrido después de las
+  respuestas y antes del cierre; sus cifras van en `reports/m3_desarrollo.md` y en la sección 5,
+  sin cambiar ninguna hipótesis.
+- **Pruebas del candado solo con datos sintéticos** (`tests/test_final_divisas.py`, como
+  `test_prueba_final.py`): ninguna abre los datos reales desde 2020.
+
+## 9-dic-2026 · M3 (corrida única retrospectiva)
+- Corrida única el 9-dic-2026 de 00:10 a 00:42 (hora de Colombia), sin reanudaciones; `HECHO.json`
+  con el SHA-256 de 202 archivos. El prerregistro quedó fechado antes en el commit `a5a6d17` y en
+  un comentario del PR #6 (05:09:55 UTC); la etiqueta no se pudo subir desde la sesión (el proxy no
+  lo permite): queda local y el autor la publica con un comando.
+- **Resultado, sin reinterpretar**: 5 de 6 hipótesis confirmadas (EUR, JPY, CNY, CHF, BRL); MXN
+  no confirmada. Es casi lo contrario de lo escrito antes de abrir los datos (se esperaba éxito en
+  MXN y BRL y dudas en EUR, CHF y JPY): se publica tal cual. Cuatro de los cinco éxitos tienen
+  p de Holm = 0,045, cerca del umbral; las mejoras son pequeñas (0,9 % a 2,1 %).
+- Los `.csv.gz` de resultados (57 MB) no se versionan (regla del repo, igual que la prueba final,
+  hallazgo I2 de F6): se entregaron al autor en un paquete y sus SHA-256 están en `HECHO.json`.

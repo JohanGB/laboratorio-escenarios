@@ -78,15 +78,21 @@ PAQUETES = ("numpy", "pandas", "scipy", "statsmodels", "arch", "lightgbm")
 _CLAVE = re.compile(r"^- `(hash_codigo|hash_entorno|hash_[a-z_]+_csv)`: `([0-9a-f]+)`\s*$", re.M)
 
 
-def entorno() -> dict[str, str]:
+# M3 (Vektor FX): las funciones del candado aceptan, como parámetros opcionales, el prerregistro,
+# la etiqueta, el prefijo de adendas, la carpeta de salida, los archivos de datos y los paquetes
+# del entorno. Con los valores por defecto (None) usan las constantes de arriba y se comportan
+# exactamente igual que antes; `final_divisas.py` las llama con las suyas.
+def entorno(paquetes: tuple[str, ...] | None = None) -> dict[str, str]:
     """Versiones de Python y de las bibliotecas de las que dependen los números."""
     import platform
     from importlib.metadata import version
-    return {"python": platform.python_version(), **{p: version(p) for p in PAQUETES}}
+    paquetes = PAQUETES if paquetes is None else paquetes
+    return {"python": platform.python_version(), **{p: version(p) for p in paquetes}}
 
 
-def hash_entorno() -> str:
-    txt = ";".join(f"{k}={v}" for k, v in entorno().items())
+def hash_entorno(paquetes: tuple[str, ...] | None = None) -> str:
+    ent = entorno() if paquetes is None else entorno(paquetes)
+    txt = ";".join(f"{k}={v}" for k, v in ent.items())
     return hashlib.sha256(txt.encode("utf-8")).hexdigest()[:16]
 
 
@@ -112,10 +118,13 @@ def clave_datos(archivo: str) -> str:
     return "hash_" + archivo.replace(".", "_")
 
 
-def hashes_actuales(raiz: str | Path = ".", dir_src: str | Path | None = None) -> dict[str, str]:
+def hashes_actuales(raiz: str | Path = ".", dir_src: str | Path | None = None,
+                    archivos: tuple[str, ...] | None = None,
+                    paquetes: tuple[str, ...] | None = None) -> dict[str, str]:
     proc = Path(raiz) / "data" / "processed"
-    return {"hash_codigo": hash_codigo(dir_src), "hash_entorno": hash_entorno(),
-            **{clave_datos(a): hash_archivo(proc / a) for a in ARCHIVOS_DATOS}}
+    archivos = ARCHIVOS_DATOS if archivos is None else archivos
+    return {"hash_codigo": hash_codigo(dir_src), "hash_entorno": hash_entorno(paquetes),
+            **{clave_datos(a): hash_archivo(proc / a) for a in archivos}}
 
 
 def leer_prerregistro(archivo: Path) -> dict[str, str]:
@@ -143,7 +152,8 @@ def _commit_de(raiz: Path, etiqueta: str) -> str | None:
     return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
 
 
-def etiqueta_vigente(raiz: str | Path = ".") -> dict[str, str]:
+def etiqueta_vigente(raiz: str | Path = ".", etiqueta: str | None = None,
+                     prefijo: str | None = None) -> dict[str, str]:
     """Etiqueta que fecha el prerregistro vigente: la original o la última adenda.
 
     - `prerregistro-final` es la original: debe existir siempre; no se mueve ni se borra.
@@ -153,27 +163,29 @@ def etiqueta_vigente(raiz: str | Path = ".") -> dict[str, str]:
     Devuelve {"etiqueta", "commit_prerregistro", "commit_etiqueta_original"}.
     """
     raiz = Path(raiz)
+    ETIQUETA_ = ETIQUETA if etiqueta is None else etiqueta
+    PREFIJO_ = PREFIJO_ADENDA if prefijo is None else prefijo
     r = _git(raiz, "rev-parse", "--show-prefix")
     if r.returncode != 0 or r.stdout.strip():
         raise RuntimeError(f"{raiz.resolve()} no es la raíz de un repositorio git: sin historia "
                            "que feche el prerregistro no se abre la prueba final")
-    original = _commit_de(raiz, ETIQUETA)
+    original = _commit_de(raiz, ETIQUETA_)
     if original is None:
-        raise RuntimeError(f"no existe la etiqueta de git «{ETIQUETA}»: el prerregistro debe estar "
+        raise RuntimeError(f"no existe la etiqueta de git «{ETIQUETA_}»: el prerregistro debe estar "
                            "en un commit etiquetado antes de abrir la prueba final (y esa "
                            "etiqueta no se borra aunque haya adendas)")
     numeros = []
-    for nombre in _git(raiz, "tag", "-l", PREFIJO_ADENDA + "*").stdout.split():
-        m = re.fullmatch(re.escape(PREFIJO_ADENDA) + r"([1-9][0-9]*)", nombre)
+    for nombre in _git(raiz, "tag", "-l", PREFIJO_ + "*").stdout.split():
+        m = re.fullmatch(re.escape(PREFIJO_) + r"([1-9][0-9]*)", nombre)
         if m is None:
             raise RuntimeError(f"etiqueta de adenda con nombre inválido: «{nombre}» (se espera "
-                               f"{PREFIJO_ADENDA}1, {PREFIJO_ADENDA}2…)")
+                               f"{PREFIJO_}1, {PREFIJO_}2…)")
         numeros.append(int(m.group(1)))
     numeros.sort()
     if numeros != list(range(1, len(numeros) + 1)):
         raise RuntimeError(f"las adendas no son consecutivas desde 1 (hay {numeros}): falta alguna "
                            "etiqueta; las adendas no se borran")
-    cadena = [(ETIQUETA, original)] + [(f"{PREFIJO_ADENDA}{k}", _commit_de(raiz, f"{PREFIJO_ADENDA}{k}"))
+    cadena = [(ETIQUETA_, original)] + [(f"{PREFIJO_}{k}", _commit_de(raiz, f"{PREFIJO_}{k}"))
                                        for k in numeros]
     for (antes, c_antes), (despues, c_despues) in zip(cadena, cadena[1:]):
         if (c_despues is None or c_despues == c_antes
@@ -184,7 +196,8 @@ def etiqueta_vigente(raiz: str | Path = ".") -> dict[str, str]:
     return {"etiqueta": etiqueta, "commit_prerregistro": commit, "commit_etiqueta_original": original}
 
 
-def verificar_git(raiz: str | Path = ".") -> dict[str, str]:
+def verificar_git(raiz: str | Path = ".", prerregistro: Path | None = None,
+                  etiqueta: str | None = None, prefijo: str | None = None) -> dict[str, str]:
     """Exige que el prerregistro, `src/` y `data/` sean los del commit de la etiqueta vigente.
 
     1. `raiz` es la raíz de un repositorio git y existe la etiqueta `prerregistro-final`
@@ -196,9 +209,9 @@ def verificar_git(raiz: str | Path = ".") -> dict[str, str]:
     Devuelve lo mismo que `etiqueta_vigente`.
     """
     raiz = Path(raiz)
-    vigente = etiqueta_vigente(raiz)
+    vigente = etiqueta_vigente(raiz, etiqueta, prefijo)
     etiqueta, commit = vigente["etiqueta"], vigente["commit_prerregistro"]
-    pre = PRERREGISTRO.as_posix()
+    pre = (PRERREGISTRO if prerregistro is None else prerregistro).as_posix()
     if _git(raiz, "cat-file", "-e", f"{commit}:{pre}").returncode != 0:
         raise RuntimeError(f"el commit etiquetado «{etiqueta}» no contiene {pre}")
     malos = []
@@ -219,19 +232,22 @@ def verificar_git(raiz: str | Path = ".") -> dict[str, str]:
     return vigente
 
 
-def verificar_prerregistro(raiz: str | Path = ".", dir_src: str | Path | None = None) -> dict[str, str]:
+def verificar_prerregistro(raiz: str | Path = ".", dir_src: str | Path | None = None,
+                           prerregistro: Path | None = None, archivos: tuple[str, ...] | None = None,
+                           paquetes: tuple[str, ...] | None = None, etiqueta: str | None = None,
+                           prefijo: str | None = None) -> dict[str, str]:
     """Devuelve los hashes si TODOS coinciden con el prerregistro y git está en orden; si no, falla.
 
     No lee ningún dato: solo bytes para los hashes y el estado de git (`verificar_git`).
     """
-    registrado = leer_prerregistro(Path(raiz) / PRERREGISTRO)
-    actual = hashes_actuales(raiz, dir_src)
+    registrado = leer_prerregistro(Path(raiz) / (PRERREGISTRO if prerregistro is None else prerregistro))
+    actual = hashes_actuales(raiz, dir_src, archivos, paquetes)
     malos = [f"{k}: prerregistro {registrado.get(k, 'AUSENTE')} ≠ actual {v}"
              for k, v in actual.items() if registrado.get(k) != v]
     if malos:
         raise RuntimeError("los hashes no coinciden con el prerregistro; NO se corre nada:\n  "
                            + "\n  ".join(malos))
-    verificar_git(raiz)
+    verificar_git(raiz, prerregistro, etiqueta, prefijo)
     return actual
 
 
@@ -265,27 +281,33 @@ def seccion_adenda(texto: str, numero: int) -> str | None:
     return m.group(1) if m else None
 
 
-def exigir_adenda(raiz: Path, anterior: dict, hashes: dict[str, str], commits: dict[str, str]) -> None:
+def exigir_adenda(raiz: Path, anterior: dict, hashes: dict[str, str], commits: dict[str, str],
+                  prerregistro: Path | None = None, prefijo: str | None = None) -> None:
     """Reanudar con hashes distintos de la entrada anterior de INICIADA.json solo vale si la
     etiqueta vigente es una adenda nueva y su sección en el prerregistro («## … Adenda N …»)
     escribe cada hash que cambió. Si no, no se corre nada (se llama antes de leer datos)."""
     cambiados = {k: v for k, v in hashes.items() if anterior.get(k) != v}
     if not cambiados:
         return
+    PREFIJO_ = PREFIJO_ADENDA if prefijo is None else prefijo
+    PRE_ = PRERREGISTRO if prerregistro is None else prerregistro
     etiqueta = commits.get("etiqueta", "")
-    if not etiqueta.startswith(PREFIJO_ADENDA) or etiqueta == anterior.get("etiqueta"):
+    if not etiqueta.startswith(PREFIJO_) or etiqueta == anterior.get("etiqueta"):
         raise RuntimeError(f"reanudación con hashes nuevos ({', '.join(cambiados)}) sin una adenda "
-                           f"nueva: hace falta una etiqueta {PREFIJO_ADENDA}N posterior a "
+                           f"nueva: hace falta una etiqueta {PREFIJO_}N posterior a "
                            f"«{anterior.get('etiqueta')}»; NO se corre nada")
-    numero = int(etiqueta[len(PREFIJO_ADENDA):])
-    cuerpo = seccion_adenda((raiz / PRERREGISTRO).read_text(encoding="utf-8"), numero)
+    numero = int(etiqueta[len(PREFIJO_):])
+    cuerpo = seccion_adenda((raiz / PRE_).read_text(encoding="utf-8"), numero)
     faltan = [k for k, v in cambiados.items() if cuerpo is None or v not in cuerpo]
     if faltan:
         raise RuntimeError(f"el prerregistro no lista en la sección «Adenda {numero}» los hashes "
                            f"nuevos de {', '.join(faltan)}; NO se corre nada")
 
 
-def registrar_inicio(raiz: Path, hashes: dict[str, str], commits: dict[str, str]) -> dict:
+def registrar_inicio(raiz: Path, hashes: dict[str, str], commits: dict[str, str],
+                     salida: Path | None = None, etiqueta: str | None = None,
+                     prefijo: str | None = None, prerregistro: Path | None = None,
+                     paquetes: tuple[str, ...] | None = None) -> dict:
     """Escribe (o amplía) runs/prueba_final/INICIADA.json: la prueba final quedó abierta.
 
     La primera vez guarda hora, hashes, entorno, etiqueta vigente y commits. Si ya existe
@@ -293,8 +315,11 @@ def registrar_inicio(raiz: Path, hashes: dict[str, str], commits: dict[str, str]
     «reanudaciones». Ilegible = error. Si la etiqueta original ya no apunta al commit que quedó
     anotado al abrir la prueba, alguien la movió: no se corre nada.
     """
-    archivo = raiz / SALIDA_FINAL / "INICIADA.json"
-    entrada = {**commits, **hashes, "entorno": entorno()}
+    archivo = raiz / (SALIDA_FINAL if salida is None else salida) / "INICIADA.json"
+    ent = entorno() if paquetes is None else entorno(paquetes)
+    ETIQUETA_ = ETIQUETA if etiqueta is None else etiqueta
+    PREFIJO_ = PREFIJO_ADENDA if prefijo is None else prefijo
+    entrada = {**commits, **hashes, "entorno": ent}
     if archivo.exists():
         try:
             reg = json.loads(archivo.read_text(encoding="utf-8"))
@@ -303,10 +328,11 @@ def registrar_inicio(raiz: Path, hashes: dict[str, str], commits: dict[str, str]
         if not isinstance(reg, dict) or "iniciada" not in reg:
             raise RuntimeError(f"{archivo} no tiene el formato esperado; no se corre nada")
         if reg.get("commit_etiqueta_original") != commits.get("commit_etiqueta_original"):
-            raise RuntimeError(f"la etiqueta «{ETIQUETA}» se movió desde que se abrió la prueba "
+            raise RuntimeError(f"la etiqueta «{ETIQUETA_}» se movió desde que se abrió la prueba "
                                f"(estaba en {reg.get('commit_etiqueta_original')}): la original no "
-                               f"se mueve; una adenda es una etiqueta nueva {PREFIJO_ADENDA}N")
-        exigir_adenda(raiz, (reg.get("reanudaciones") or [reg])[-1], hashes, commits)
+                               f"se mueve; una adenda es una etiqueta nueva {PREFIJO_}N")
+        exigir_adenda(raiz, (reg.get("reanudaciones") or [reg])[-1], hashes, commits,
+                      prerregistro, prefijo)
         reg.setdefault("reanudaciones", []).append({"hora": _ahora(), **entrada})
     else:
         archivo.parent.mkdir(parents=True, exist_ok=True)
