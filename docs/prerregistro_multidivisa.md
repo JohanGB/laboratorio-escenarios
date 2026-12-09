@@ -1,14 +1,15 @@
-# Prerregistro multidivisa (Vektor FX, M3) — BORRADOR
+# Prerregistro multidivisa (Vektor FX, M3)
 
-**Estado: BORRADOR, ABIERTO. No cierra nada ni fecha nada.** Redactado el 8-dic-2026 a partir de
-`docs/prompts/PROMPT_VEKTOR_FX.md` (sección M3). Falta la respuesta del autor a las preguntas de
-la sección 11. Hasta que estén respondidas: no se escribe `src/laboratorio/backtest/final_divisas.py`
-definitivo, no se calculan hashes, no se crea la etiqueta `prerregistro-multidivisa` y **no se
-corre ninguna evaluación con datos de las divisas nuevas desde 2020-01-01**.
+**Estado: CERRADO. Confirmado por el autor el 8-dic-2026** («sí» a las 11 preguntas de la sección
+11, con la instrucción de elegir la opción más sólida donde hubiera duda). Queda fechado por el
+commit `M3: prerregistro multidivisa` y su etiqueta de git `prerregistro-multidivisa`; sin esa
+etiqueta el comando de la evaluación no corre. Desde ese commit no se cambia ni una coma del
+código, de los datos ni de este texto; un error de programa se corrige solo como adenda, con una
+etiqueta nueva `prerregistro-multidivisa-adenda-N` (la original no se mueve ni se borra).
 
-Al cerrarlo (sección 10) este archivo se renombra `docs/prerregistro_multidivisa.md`, igual que
-se hizo con `docs/prerregistro_borrador.md` en la prueba final. El prerregistro original
-(`docs/prerregistro.md`) y sus etiquetas no se tocan: este es un documento **nuevo e independiente**.
+Es un documento **nuevo e independiente**: el prerregistro original (`docs/prerregistro.md`) y sus
+etiquetas no se tocan. El código de la evaluación es `src/laboratorio/backtest/final_divisas.py`
+(constantes en `backtest/multidivisa.py`; reporte en `reportes/prueba_multidivisa.py`).
 
 No es asesoría financiera; los rangos describen incertidumbre estadística, no promesas.
 
@@ -50,6 +51,12 @@ No es asesoría financiera; los rangos describen incertidumbre estadística, no 
   archivos de la prueba final que usa `lightgbm_cuantiles` (`trm.csv`, `externas_diario.csv`,
   `tasas_diarias.csv`). Sus hashes van en la sección 10. **No se actualizan datos, Python ni
   bibliotecas entre el cierre de este prerregistro y la corrida retrospectiva.**
+- **Entorno de la corrida**: el entorno en la nube de la sesión de Claude Code (Linux, Python
+  3.13.18), no el PC del autor (Windows, Python 3.11.9, el de la prueba final). Las versiones
+  exactas están en `requirements-prueba-multidivisa.txt` y dentro del hash de entorno. Los
+  archivos de `data/processed/` se regeneran desde `data/raw/` con fin de línea LF, así que su
+  hash no es el de la prueba final (p. ej. `trm.csv`: `b985843a…` con LF frente a `641393c5…`
+  con CRLF; mismo contenido).
 - **Serie evaluada: el rendimiento logarítmico de X/COP** (pesos por unidad de la divisa), que es
   lo que le importa a quien compra o vende la divisa en Colombia. No se evalúa «USD por X» por
   separado. Ver la pregunta 2.
@@ -111,15 +118,19 @@ Las mismas de la sección 4 del prerregistro original, sin cambios:
 
 **Familia de seis pruebas, una por divisa nueva, todas a h = 1:**
 
-| hipótesis | divisa | candidato | línea base | prueba |
-|---|---|---|---|---|
-| H_EUR | EUR/COP | lightgbm_cuantiles | sim_hist_pond | DM unilateral, HAC con h − 1 |
-| H_MXN | MXN/COP | lightgbm_cuantiles | sim_hist_pond | ídem |
-| H_JPY | JPY/COP | lightgbm_cuantiles | sim_hist_pond | ídem |
-| H_CNY | CNY/COP | lightgbm_cuantiles | sim_hist_pond | ídem |
-| H_CHF | CHF/COP | lightgbm_cuantiles | sim_hist_pond | ídem |
-| H_BRL | BRL/COP | lightgbm_cuantiles | sim_hist_pond | ídem |
+| hipótesis | divisa | candidato | línea base | prueba | en desarrollo (CRPS/base; p con Holm) |
+|---|---|---|---|---|---|
+| H_EUR | EUR/COP | lightgbm_cuantiles | sim_hist_pond | DM unilateral, HAC con h − 1 | 0,995; p = 0,059 |
+| H_MXN | MXN/COP | lightgbm_cuantiles | sim_hist_pond | ídem | 0,988; p = 0,002 |
+| H_JPY | JPY/COP | lightgbm_cuantiles | sim_hist_pond | ídem | 0,986; p < 0,001 |
+| H_CNY | CNY/COP | lightgbm_cuantiles | sim_hist_pond | ídem | 0,970; p < 0,001 |
+| H_CHF | CHF/COP | lightgbm_cuantiles | sim_hist_pond | ídem | 0,992; p = 0,021 |
+| H_BRL | BRL/COP | lightgbm_cuantiles | sim_hist_pond | ídem | 0,984; p < 0,001 |
 
+- **Columna «en desarrollo»** (`reports/m3_desarrollo.md`, solo datos < 2020, calculada después de
+  escribir las hipótesis): no cambia ninguna. En desarrollo LightGBM tuvo menor error en las seis
+  y evidencia en cinco; EUR quedó en p = 0,059. Las expectativas de abajo se escribieron antes de
+  calcularla y se dejan como estaban.
 - **Éxito en una divisa** = el CRPS medio del candidato es menor que el de la línea base **y** el
   p-valor de Diebold-Mariano, ajustado por Holm entre las seis, es menor que 0,05.
 - Cualquier otro resultado es **«no confirmado»**. p = 0,051 es no confirmado.
@@ -144,6 +155,10 @@ Las mismas de la sección 4 del prerregistro original, sin cambios:
 
 - **Canasta fija**: 1/3 USD, 1/3 EUR y 1/3 MXN, valorada en pesos (por cada peso invertido el día
   del origen, un tercio en cada divisa, sin rebalanceo dentro del horizonte).
+- Orígenes: cada fecha común a USD, EUR y MXN desde 2020-01-01 hasta la última que deja 63
+  fechas comunes después (el mismo embargo para 21 y 63). En cada origen, `simular_conjunto`
+  con datos solo hasta el origen, 10.000 trayectorias y semilla 20240501; el rendimiento de la
+  canasta es ln Σ w_i·exp(r_i) (sin rebalanceo). Se publican también las coberturas del 90 %.
 - Horizontes: **21 y 63 días**. Variantes: **`bootstrap_est_filtrado` principal** y
   **`bootstrap_est` sensibilidad** (decisión de M2), las dos con el bloque común de la TRM.
 - Se publica la cobertura del intervalo del 95 % con intervalo binomial exacto y **n efectivo =
@@ -162,6 +177,9 @@ Las mismas de la sección 4 del prerregistro original, sin cambios:
   `pronosticos/AAAA-MM-DD.json` con los 11 cuantiles de las siete divisas (USD incluida) a 1, 5,
   21, 63 y 252 días, el modelo que los produjo, el origen, y los hashes de código, entorno y datos;
   luego hace commit.
+- **Cuándo se escribe este comando**: después de la corrida retrospectiva (escribirlo antes
+  cambiaría el hash del código y bloquearía la corrida). Las reglas de esta sección quedan fijadas
+  aquí; el código las implementa tal cual.
 - **Qué modelo sella** (ver la pregunta 7): a 1 día, `lightgbm_cuantiles`; a 5, 21, 63 y 252
   días, `bootstrap_est_filtrado` (el motor). Se sella aunque la evaluación retrospectiva no
   confirme nada: el sello existe para medir, no para presumir.
@@ -217,17 +235,20 @@ conjunto ni el caso**); y la poca potencia a 63 días.
 
 ## 10. Hashes, semilla y comando
 
-Semilla: 20240501. Hashes: **pendientes** (se calculan al cerrar, con el código terminado).
+Semilla de todos los modelos, del MCS y de la canasta: 20240501.
 
-Comandos previstos (no existen todavía):
+Definitivos, calculados al cerrar (9-dic-2026) con `python -m laboratorio.backtest multidivisa --hashes`:
 
-```
-PYTHONPATH=src python -m laboratorio.backtest multidivisa --hashes
-PYTHONPATH=src python -m laboratorio.backtest multidivisa --verificar
-PYTHONPATH=src python -m laboratorio.backtest multidivisa
-```
+- `hash_codigo`: `a05d374c529d7a052e5ce31c73481e4217344ca9c46ec78447ec2f5285725c40`
+- `hash_entorno`: `c9bf08d435a49a2c`
+- `hash_divisas_csv`: `ee33ad13dbe1055f`
+- `hash_trm_csv`: `b985843a1b9b5d25`
+- `hash_externas_diario_csv`: `82e5f7dfd56b5ad0`
+- `hash_tasas_diarias_csv`: `59efa66a2974bc80`
 
-Cierre previsto, solo con el «sí» del autor a la sección 11:
+Entorno: python 3.13.18, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, statsmodels 0.15.0, arch 9.0.0, lightgbm 4.7.0, scikit-learn 1.9.1. (`requirements-prueba-multidivisa.txt`).
+
+Cómo se cerró este prerregistro (hecho una vez, tras las respuestas de la sección 11):
 
 ```
 git mv docs/prerregistro_multidivisa_borrador.md docs/prerregistro_multidivisa.md
@@ -236,10 +257,21 @@ git commit -am "M3: prerregistro multidivisa"
 git tag prerregistro-multidivisa
 ```
 
-## 11. Preguntas al autor (abiertas)
+Comandos de la evaluación (y ningún otro):
 
-Cada una con su lectura por defecto, que es la más conservadora estadísticamente (regla 8 del
-prompt). Si respondes «sí», queda la lectura por defecto.
+```
+PYTHONPATH=src python -m laboratorio.backtest multidivisa --verificar
+PYTHONPATH=src python -m laboratorio.backtest multidivisa
+```
+
+`--verificar` compara los seis hashes y el estado de git sin leer ningún dato. El segundo comando escribe `runs/prueba_multidivisa/INICIADA.json` antes de leer los datos, no imprime ninguna cifra mientras corre y al terminar deja `reports/prueba_multidivisa.md` y `runs/prueba_multidivisa/HECHO.json`. Una adenda (solo por error de programa) se agrega al final como «## N. Adenda N», con commit y etiqueta nuevos `prerregistro-multidivisa-adenda-N`.
+
+## 11. Preguntas al autor y sus respuestas
+
+**Respondidas por el autor el 8-dic-2026: «sí» a las 11**, con la indicación de que, donde hubiera
+duda, se eligiera la opción más sólida. Quedan, por tanto, todas las lecturas por defecto. Las dos
+precisiones tomadas con esa indicación están en `docs/decisiones.md` (entorno de la corrida y
+momento en que se escribe el comando de sellos). Las preguntas, tal como se hicieron:
 
 1. **Parcialmente vista.** ¿Aceptas que el reporte llame a la retrospectiva «parcialmente vista» y
    liste exactamente lo visto (sección 1)? Ejemplo: de la TRM de 2020 lo sabemos todo; del euro de
@@ -284,6 +316,3 @@ prompt). Si respondes «sí», queda la lectura por defecto.
     flotación administrada del yuan cuenten como cotización, como se decidió en M2? Ejemplo: el
     peso mexicano antes de diciembre de 1994 cuenta como «banda»; el franco suizo de 2011 a 2015,
     no. Ya implementado así, provisionalmente, en `backtest/datos_divisas.py`.
-
-**Parada obligatoria aquí** (prompt, M3): sin tu «sí» no se escribe el código definitivo, no se
-cierra el prerregistro y no se abre ningún dato.

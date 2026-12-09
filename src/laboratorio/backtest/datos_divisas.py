@@ -30,22 +30,31 @@ REGIMENES_SIN_FLOTACION = ("banda_cop", "banda", "fijo")
 
 def cargar_desarrollo_divisa(raiz: str | Path, divisa: str,
                              corte: str = INICIO_PRUEBA_FINAL) -> Vista:
+    """Vista de X/COP con SOLO filas anteriores a `corte` (desarrollo). Corta al leer."""
+    return vista_divisa(raiz, divisa, corte)
+
+
+def vista_divisa(raiz: str | Path, divisa: str, corte: str | None) -> Vista:
+    """Vista de X/COP. Con `corte`, solo filas anteriores (y error si quedara alguna posterior).
+    Sin corte (None) entrega toda la historia: solo la llama `final_divisas.cargar_prueba_divisa`,
+    después de verificar el prerregistro multidivisa."""
     if divisa not in DIVISAS_NUEVAS:
         raise ValueError(f"{divisa}: solo las divisas nuevas {DIVISAS_NUEVAS}; la TRM no se reevalúa")
     proc = Path(raiz) / "data" / "processed"
-    c = pd.Timestamp(corte)
+    c = pd.Timestamp(corte) if corte is not None else None
     df = pd.read_csv(proc / "divisas.csv", parse_dates=["fecha"],
                      usecols=["fecha", "divisa", "cop_por_unidad", "regimen"])
-    df = df[(df["divisa"] == divisa) & (df["fecha"] < c)].set_index("fecha").sort_index()
+    df = df[df["divisa"] == divisa]
     trm = pd.read_csv(proc / "trm.csv", parse_dates=["fecha"], index_col="fecha",
                       usecols=["fecha", "estres"])
-    trm = trm[trm.index < c]
     ext = pd.read_csv(proc / "externas_diario.csv", parse_dates=["fecha"], index_col="fecha")
     tas = pd.read_csv(proc / "tasas_diarias.csv", parse_dates=["fecha"], index_col="fecha")
     externas = pd.concat([ext[["brent_usd", "dolar_amplio", "fed_funds"]], tas[["politica"]]],
                          axis=1, sort=True)
-    externas = externas[externas.index < c]
-    if (df.index.max() >= c or trm.index.max() >= c or externas.index.max() >= c):
+    if c is not None:
+        df, trm, externas = df[df["fecha"] < c], trm[trm.index < c], externas[externas.index < c]
+    df = df.set_index("fecha").sort_index()
+    if c is not None and (df.index.max() >= c or trm.index.max() >= c or externas.index.max() >= c):
         raise RuntimeError("fuga: datos posteriores al corte de la prueba")
     if not df.index.is_unique:
         raise ValueError(f"{divisa}: fechas repetidas en divisas.csv")

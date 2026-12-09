@@ -552,3 +552,26 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   leer, como `cargar_desarrollo`, y rechaza USD. Pruebas con el archivo real (solo fechas y
   conteos anteriores al corte) y con un archivo sintético que trae fechas posteriores.
   `banda` = regímenes sin flotación (`banda_cop`, `banda`, `fijo`): provisional, pregunta 11.
+
+## 8-dic-2026 · M3 (respuestas del autor, código y cierre del prerregistro multidivisa)
+- **Respuestas**: «sí» a las 11 preguntas; donde hubiera duda, «la opción más sólida». Quedan todas
+  las lecturas por defecto del borrador.
+- **Entorno de la corrida (decisión tomada con esa indicación)**: se cierra y se corre en el entorno
+  en la nube de la sesión (Linux, Python 3.13.18; versiones exactas en
+  `requirements-prueba-multidivisa.txt`). Motivo: cerrar y correr en el mismo entorno es lo único
+  que deja el candado verificable de punta a punta; cerrar aquí y correr en el PC del autor
+  rompería el hash de entorno. Costo declarado: no es el entorno de la prueba final, y los hashes
+  de `data/processed/` son los de LF (mismo contenido).
+- **Comando de sellos después de la corrida** (misma indicación): escribir `laboratorio.pronostico`
+  antes cambiaría el hash del código. Las reglas quedan fijadas en la sección 7 del prerregistro.
+- **Candado común**: las funciones de `backtest/final.py` aceptan parámetros opcionales
+  (prerregistro, etiqueta, prefijo de adendas, carpeta, archivos, paquetes). Con `None` usan las
+  constantes de la prueba final: comportamiento idéntico (sus 55 pruebas pasan sin tocarlas).
+  `backtest/final_divisas.py` las llama con las suyas; el hash de entorno suma `scikit-learn`.
+- **Canasta**: `evaluar_canasta` en `final_divisas.py`; cada origen común desde 2020 con embargo 63,
+  10.000 trayectorias, tres variantes (filtrada, sin filtrar, filtrada con bloque «mediana»).
+- **Desarrollo** (`laboratorio.backtest desarrollo_divisas`, solo < 2020) corrido después de las
+  respuestas y antes del cierre; sus cifras van en `reports/m3_desarrollo.md` y en la sección 5,
+  sin cambiar ninguna hipótesis.
+- **Pruebas del candado solo con datos sintéticos** (`tests/test_final_divisas.py`, como
+  `test_prueba_final.py`): ninguna abre los datos reales desde 2020.

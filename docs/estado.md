@@ -1,12 +1,12 @@
 # Estado
 Vektor FX (fases M0-M7, docs/prompts/PROMPT_VEKTOR_FX.md). M0, M1 y M2 cerrados y fusionados (PR #1-#5). Cada fase: rama + PR, CI en verde, merge sin squash. Decisiones en docs/decisiones.md.
-- **M3 (8-dic): BORRADOR del prerregistro** en `docs/prerregistro_multidivisa_borrador.md` (rama `m3-prerregistro-borrador`). PARADA OBLIGATORIA: esperando las respuestas del autor a sus 11 preguntas (sección 11). Ya hecho, sin depender de ellas: `backtest/datos_divisas.cargar_desarrollo_divisa` con prueba de fuga (corta < 2020 al leer). Sin su «sí»: no se escribe `backtest/final_divisas.py` definitivo, no hay hashes ni etiqueta, no se abre ningún dato de las divisas nuevas ≥ 2020.
-- Lecturas por defecto del borrador: serie X/COP; historia completa con bandas (como la prueba final); mismas 14 variables de LightGBM; familia de 6 pruebas a h = 1 con Holm aparte; 5-63 días solo descriptivos; canasta 1/3 USD-EUR-MXN a 21 y 63 (filtrada principal, `bootstrap_est` sensibilidad, más `bloque="mediana"`); sellos semanales, evaluación a 63 días con ≥ 40 sellos.
-- Tras el «sí»: desarrollo de las 6 divisas (< 2020) con prueba de fuga, extraer el candado común de `backtest/final.py` sin cambiar su comportamiento, scikit-learn en el hash de entorno, cerrar y etiquetar `prerregistro-multidivisa`.
-- M2: `motor/conjunto.simular_conjunto` (factores TRM y USD por X, índices de bloque compartidos, triangulación exacta, muestra común desde que todas flotan: con CNY 2005-07-23). Supuesto CCC aceptado para la variante filtrada. Reporte reports/m2_conjunto.md.
-- PR aparte pendiente: normalizar CRLF→LF en `motor/ficha.hash_archivo` (solo fichas nuevas; NO tocar `backtest/ejecucion.hash_archivo`).
-- Regla vigente: ninguna salida de M1-M3 da valores de las divisas nuevas con fecha ≥ 2020-01-01; solo conteos.
-- Portafolio: ficha fija en «más de 400 pruebas en CI» (PR #7 de JohanGB.github.io, sin fusionar).
+- **M3 (8/9-dic)**: autor dijo «sí» a las 11 preguntas. Prerregistro CERRADO en `docs/prerregistro_multidivisa.md`, etiqueta `prerregistro-multidivisa` (rama `m3-prerregistro-borrador`, PR #6). Desarrollo < 2020 en reports/m3_desarrollo.md (LightGBM mejor a h=1 en 6/6, evidencia en 5; EUR p = 0,059).
+- Código: `backtest/multidivisa.py` (constantes), `final_divisas.py` (corrida única con el candado de `final.py` parametrizado, scikit-learn en el hash de entorno, canasta), `datos_divisas.py`, `reportes/prueba_multidivisa.py` y `m3_desarrollo.py`. Pruebas del candado solo con datos sintéticos.
+- Entorno de la corrida: nube de la sesión (Linux, Python 3.13.18), `requirements-prueba-multidivisa.txt`. Entre la etiqueta y la corrida: no tocar src/ ni data/, no correr el motor ni el caso.
+- Siguiente: `python -m laboratorio.backtest multidivisa` UNA vez → reports/prueba_multidivisa.md, HECHO.json; después, el comando de sellos (sección 7) y parada.
+- PR aparte pendiente (#8): hash de datos de fichas sin depender del fin de línea. README en inglés: PR #7. Al fusionar, sumar conteos de pruebas del README.
+- Regla vigente: ninguna salida previa a la corrida da valores de las divisas nuevas con fecha ≥ 2020-01-01; solo conteos.
+- Portafolio: ficha de Vektor FX en PR #5 y #7 de JohanGB.github.io, sin fusionar.
 - Prueba final (16-nov): única confirmatoria con ÉXITO = `lightgbm_cuantiles` a h = 1 (CRPS/base 0,977). Caso compra de dólares: corrida vigente 6506dbba3261.
-- Pendiente de M7: el aviso del README no usa aún la frase exacta de la regla 3. F6 sin corregir: I2, I5/I6, I9 y menores.
+- Pendiente de M7: aviso del README con la frase exacta de la regla 3. F6 sin corregir: I2, I5/I6, I9 y menores.
 - Git: `* -text` salvo `*.py` y `docs/prerregistro*.md` (`eol=lf`). data/processed y runs/**/*.csv.gz ignorados. Repo PÚBLICO. Licencias MIT (código) y CC BY 4.0 (docs, reports, runs, respaldo, supuestos).
