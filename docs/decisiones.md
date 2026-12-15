@@ -587,3 +587,20 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   p de Holm = 0,045, cerca del umbral; las mejoras son pequeñas (0,9 % a 2,1 %).
 - Los `.csv.gz` de resultados (57 MB) no se versionan (regla del repo, igual que la prueba final,
   hallazgo I2 de F6): se entregaron al autor en un paquete y sus SHA-256 están en `HECHO.json`.
+
+## 15-dic-2026 · M3 (comando de pronósticos sellados y primer sello)
+- `laboratorio.pronostico` (`sellar`, `evaluar`) implementa la sección 7 del prerregistro
+  multidivisa tal cual: LightGBM a 1 día, motor filtrado a 5, 21, 63 y 252, `sim_hist_pond` como
+  referencia sellada el mismo día; un sello por semana ISO, el primer día hábil (si no, el sello
+  exige un motivo y lo guarda); commit solo del archivo del sello; prueba de que ningún sello se
+  edita después de su primer commit; sin prueba formal antes de 40 sellos vencidos.
+- **Datos al día en otra carpeta** (`data/al_dia/`, fuera de git), como dice la sección 7:
+  `data/raw/` y `data/processed/` siguen congelados. Fuentes de `data/raw/MANIFEST.csv`, leídas el
+  15-dic desde el navegador integrado del PC del autor (la nube de la sesión no llega a esos
+  sitios). Los 9 CSV de FRED y la TRM de Superfinanciera se reconstruyeron como «descarga anterior
+  + filas nuevas» y se comprobó que su SHA-256 es idéntico al del archivo oficial completo de hoy.
+  SUAMECA (tasa de política), TRM del Banco de la República e IPC del DANE se reutilizan de la
+  descarga del 14-nov: la tasa de política sigue en 12,25 % (decisión de octubre, vigente desde el
+  3-nov; la próxima es el 18-dic), así que el valor vigente que usa LightGBM es correcto.
+- **Primer sello fuera de día** (martes 15-dic, no lunes 14): el comando no existía el lunes. Queda
+  escrito en el sello. Desde la semana siguiente, el primer día hábil.

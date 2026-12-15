@@ -34,13 +34,14 @@ def cargar_desarrollo_divisa(raiz: str | Path, divisa: str,
     return vista_divisa(raiz, divisa, corte)
 
 
-def vista_divisa(raiz: str | Path, divisa: str, corte: str | None) -> Vista:
+def vista_divisa(raiz: str | Path, divisa: str, corte: str | None, proc: str | Path | None = None) -> Vista:
     """Vista de X/COP. Con `corte`, solo filas anteriores (y error si quedara alguna posterior).
     Sin corte (None) entrega toda la historia: solo la llama `final_divisas.cargar_prueba_divisa`,
-    después de verificar el prerregistro multidivisa."""
+    después de verificar el prerregistro multidivisa, y los pronósticos sellados (con `proc` =
+    data/al_dia/processed)."""
     if divisa not in DIVISAS_NUEVAS:
         raise ValueError(f"{divisa}: solo las divisas nuevas {DIVISAS_NUEVAS}; la TRM no se reevalúa")
-    proc = Path(raiz) / "data" / "processed"
+    proc = Path(raiz) / "data" / "processed" if proc is None else Path(proc)
     c = pd.Timestamp(corte) if corte is not None else None
     df = pd.read_csv(proc / "divisas.csv", parse_dates=["fecha"],
                      usecols=["fecha", "divisa", "cop_por_unidad", "regimen"])
