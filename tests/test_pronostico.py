@@ -76,7 +76,7 @@ def test_sello_completo_con_commit_y_sin_repetir_semana(repo, vistas):
                 q = np.array(x[clave])
                 assert len(q) == 11 and np.all(np.diff(q) >= 0)
     log = subprocess.run([*_GIT, "-C", str(repo), "log", "--format=%s", "--", "pronosticos/"],
-                         capture_output=True, text=True).stdout
+                         capture_output=True, encoding="utf-8").stdout
     assert "Sello de pronósticos 2026-12-15" in log
     with pytest.raises(RuntimeError, match="ya existe"):
         S.sellar(repo, hoy=date(2026, 12, 15), motivo_fuera_de_dia="x", vistas=vistas)

@@ -604,3 +604,23 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   3-nov; la próxima es el 18-dic), así que el valor vigente que usa LightGBM es correcto.
 - **Primer sello fuera de día** (martes 15-dic, no lunes 14): el comando no existía el lunes. Queda
   escrito en el sello. Desde la semana siguiente, el primer día hábil.
+
+## 15-dic-2026 · M3 (sello semanal automático)
+- `herramientas/sello_semanal.py` (fuera de `src/`: no cambia el hash del código) descarga las
+  fuentes, limpia, comprueba la tasa de política, sella y sube la rama actual, sin intervención ni
+  IA. Registro en `data/al_dia/sello.log`. `--en-seco` se detiene antes de sellar. Nunca pasa
+  `--motivo-fuera-de-dia`: si el equipo está apagado el primer día hábil, la semana queda como hueco
+  declarado (sección 7). «Ya hay sello» y «no es el primer día hábil» son éxito.
+- **Todo o nada en las descargas**: si una falla o no es el CSV esperado, no se escribe ni se borra
+  nada y no se sella. Las 10 descargas de la corrida en seco del 15-dic dan los mismos SHA-256 que
+  los crudos del primer sello. Los exportes a mano que quedan viejos se apartan a
+  `data/al_dia/anteriores/` (no se pueden volver a descargar).
+- Si el `git push` de un sello falla, la corrida siguiente lo reintenta.
+- **Tasa de política**: se compara con la portada de banrep.gov.co, que publica la tasa vigente y la
+  fecha de la próxima decisión. Si no coinciden, no sella y pide reexportar SUAMECA. El sitio bloquea
+  a los programas con un CAPTCHA (la corrida en seco quedó bloqueada) y **no se evade**: vale la
+  última lectura mientras no llegue la siguiente decisión; después **no se sella** hasta leer el
+  comunicado y registrar la tasa con `--confirmar-politica TASA --vigente-desde F --proxima-decision F`.
+  Se prefiere un hueco a un sello con una tasa sin comprobar, porque un sello no se corrige.
+- **Entorno**: los sellos automáticos salen del PC del autor (Windows, Python 3.11.9) y el primero
+  salió de la nube (Linux, Python 3.13.18). Cada sello guarda sus versiones y su hash de entorno.
