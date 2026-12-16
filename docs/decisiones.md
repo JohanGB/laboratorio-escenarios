@@ -529,3 +529,98 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   `motor/ficha.hash_archivo`, igual que ya hace `hash_codigo`, solo para fichas nuevas (las viejas
   se reproducen por su etiqueta). `backtest/ejecucion.hash_archivo` NO se toca: es el del
   prerregistro de la prueba final.
+
+## 8-dic-2026 · M3 (borrador del prerregistro multidivisa)
+- **Solo borrador, con parada obligatoria** (prompt, M3): `docs/prerregistro_multidivisa_borrador.md`
+  con 11 preguntas abiertas (la 11, añadida con el cargador de desarrollo). No se escribió código de evaluación, no se calcularon hashes y no se
+  leyó ningún dato de las divisas nuevas con fecha ≥ 2020-01-01.
+- **Lecturas por defecto (regla 8, la más conservadora)**, cada una como pregunta en la sección 11:
+  - Serie evaluada X/COP (no «USD por X»): es la que importa en Colombia; se declara que su mitad
+    (la TRM 2020-2026) ya se vio.
+  - Historia completa con bandas, igual que la prueba final con la TRM: empezar cada divisa en su
+    flotación sería una elección nueva por divisa. El costo (deriva de la banda, F5b) se declara.
+  - Mismas 14 variables de LightGBM, sin variables propias por divisa.
+  - Familia de seis pruebas a h = 1 con Holm propio, separada de la de la prueba final.
+  - Sin hipótesis a 5, 21 y 63 días (en la TRM ninguna se confirmó): solo descriptivos.
+  - Sellos semanales; primera evaluación prospectiva a 63 días con ≥ 40 sellos vencidos.
+  - El desarrollo de las seis divisas (< 2020) se corre después de las respuestas y antes del
+    cierre, y sus cifras no pueden cambiar las hipótesis ya escritas.
+- **Expectativas escritas antes de ver nada**: éxito plausible en MXN y BRL; EUR, CHF y JPY
+  (reserva o refugio) pueden no confirmar; CNY se parece a la TRM. Un resultado mixto no es fracaso.
+- **Cargador de desarrollo de las divisas nuevas** (paso 7 de M3, no depende de las respuestas):
+  `backtest/datos_divisas.cargar_desarrollo_divisa` en un módulo nuevo; corta en 2020-01-01 al
+  leer, como `cargar_desarrollo`, y rechaza USD. Pruebas con el archivo real (solo fechas y
+  conteos anteriores al corte) y con un archivo sintético que trae fechas posteriores.
+  `banda` = regímenes sin flotación (`banda_cop`, `banda`, `fijo`): provisional, pregunta 11.
+
+## 8-dic-2026 · M3 (respuestas del autor, código y cierre del prerregistro multidivisa)
+- **Respuestas**: «sí» a las 11 preguntas; donde hubiera duda, «la opción más sólida». Quedan todas
+  las lecturas por defecto del borrador.
+- **Entorno de la corrida (decisión tomada con esa indicación)**: se cierra y se corre en el entorno
+  en la nube de la sesión (Linux, Python 3.13.18; versiones exactas en
+  `requirements-prueba-multidivisa.txt`). Motivo: cerrar y correr en el mismo entorno es lo único
+  que deja el candado verificable de punta a punta; cerrar aquí y correr en el PC del autor
+  rompería el hash de entorno. Costo declarado: no es el entorno de la prueba final, y los hashes
+  de `data/processed/` son los de LF (mismo contenido).
+- **Comando de sellos después de la corrida** (misma indicación): escribir `laboratorio.pronostico`
+  antes cambiaría el hash del código. Las reglas quedan fijadas en la sección 7 del prerregistro.
+- **Candado común**: las funciones de `backtest/final.py` aceptan parámetros opcionales
+  (prerregistro, etiqueta, prefijo de adendas, carpeta, archivos, paquetes). Con `None` usan las
+  constantes de la prueba final: comportamiento idéntico (sus 55 pruebas pasan sin tocarlas).
+  `backtest/final_divisas.py` las llama con las suyas; el hash de entorno suma `scikit-learn`.
+- **Canasta**: `evaluar_canasta` en `final_divisas.py`; cada origen común desde 2020 con embargo 63,
+  10.000 trayectorias, tres variantes (filtrada, sin filtrar, filtrada con bloque «mediana»).
+- **Desarrollo** (`laboratorio.backtest desarrollo_divisas`, solo < 2020) corrido después de las
+  respuestas y antes del cierre; sus cifras van en `reports/m3_desarrollo.md` y en la sección 5,
+  sin cambiar ninguna hipótesis.
+- **Pruebas del candado solo con datos sintéticos** (`tests/test_final_divisas.py`, como
+  `test_prueba_final.py`): ninguna abre los datos reales desde 2020.
+
+## 9-dic-2026 · M3 (corrida única retrospectiva)
+- Corrida única el 9-dic-2026 de 00:10 a 00:42 (hora de Colombia), sin reanudaciones; `HECHO.json`
+  con el SHA-256 de 202 archivos. El prerregistro quedó fechado antes en el commit `a5a6d17` y en
+  un comentario del PR #6 (05:09:55 UTC); la etiqueta no se pudo subir desde la sesión (el proxy no
+  lo permite): queda local y el autor la publica con un comando.
+- **Resultado, sin reinterpretar**: 5 de 6 hipótesis confirmadas (EUR, JPY, CNY, CHF, BRL); MXN
+  no confirmada. Es casi lo contrario de lo escrito antes de abrir los datos (se esperaba éxito en
+  MXN y BRL y dudas en EUR, CHF y JPY): se publica tal cual. Cuatro de los cinco éxitos tienen
+  p de Holm = 0,045, cerca del umbral; las mejoras son pequeñas (0,9 % a 2,1 %).
+- Los `.csv.gz` de resultados (57 MB) no se versionan (regla del repo, igual que la prueba final,
+  hallazgo I2 de F6): se entregaron al autor en un paquete y sus SHA-256 están en `HECHO.json`.
+
+## 15-dic-2026 · M3 (comando de pronósticos sellados y primer sello)
+- `laboratorio.pronostico` (`sellar`, `evaluar`) implementa la sección 7 del prerregistro
+  multidivisa tal cual: LightGBM a 1 día, motor filtrado a 5, 21, 63 y 252, `sim_hist_pond` como
+  referencia sellada el mismo día; un sello por semana ISO, el primer día hábil (si no, el sello
+  exige un motivo y lo guarda); commit solo del archivo del sello; prueba de que ningún sello se
+  edita después de su primer commit; sin prueba formal antes de 40 sellos vencidos.
+- **Datos al día en otra carpeta** (`data/al_dia/`, fuera de git), como dice la sección 7:
+  `data/raw/` y `data/processed/` siguen congelados. Fuentes de `data/raw/MANIFEST.csv`, leídas el
+  15-dic desde el navegador integrado del PC del autor (la nube de la sesión no llega a esos
+  sitios). Los 9 CSV de FRED y la TRM de Superfinanciera se reconstruyeron como «descarga anterior
+  + filas nuevas» y se comprobó que su SHA-256 es idéntico al del archivo oficial completo de hoy.
+  SUAMECA (tasa de política), TRM del Banco de la República e IPC del DANE se reutilizan de la
+  descarga del 14-nov: la tasa de política sigue en 12,25 % (decisión de octubre, vigente desde el
+  3-nov; la próxima es el 18-dic), así que el valor vigente que usa LightGBM es correcto.
+- **Primer sello fuera de día** (martes 15-dic, no lunes 14): el comando no existía el lunes. Queda
+  escrito en el sello. Desde la semana siguiente, el primer día hábil.
+
+## 15-dic-2026 · M3 (sello semanal automático)
+- `herramientas/sello_semanal.py` (fuera de `src/`: no cambia el hash del código) descarga las
+  fuentes, limpia, comprueba la tasa de política, sella y sube la rama actual, sin intervención ni
+  IA. Registro en `data/al_dia/sello.log`. `--en-seco` se detiene antes de sellar. Nunca pasa
+  `--motivo-fuera-de-dia`: si el equipo está apagado el primer día hábil, la semana queda como hueco
+  declarado (sección 7). «Ya hay sello» y «no es el primer día hábil» son éxito.
+- **Todo o nada en las descargas**: si una falla o no es el CSV esperado, no se escribe ni se borra
+  nada y no se sella. Las 10 descargas de la corrida en seco del 15-dic dan los mismos SHA-256 que
+  los crudos del primer sello. Los exportes a mano que quedan viejos se apartan a
+  `data/al_dia/anteriores/` (no se pueden volver a descargar).
+- Si el `git push` de un sello falla, la corrida siguiente lo reintenta.
+- **Tasa de política**: se compara con la portada de banrep.gov.co, que publica la tasa vigente y la
+  fecha de la próxima decisión. Si no coinciden, no sella y pide reexportar SUAMECA. El sitio bloquea
+  a los programas con un CAPTCHA (la corrida en seco quedó bloqueada) y **no se evade**: vale la
+  última lectura mientras no llegue la siguiente decisión; después **no se sella** hasta leer el
+  comunicado y registrar la tasa con `--confirmar-politica TASA --vigente-desde F --proxima-decision F`.
+  Se prefiere un hueco a un sello con una tasa sin comprobar, porque un sello no se corrige.
+- **Entorno**: los sellos automáticos salen del PC del autor (Windows, Python 3.11.9) y el primero
+  salió de la nube (Linux, Python 3.13.18). Cada sello guarda sus versiones y su hash de entorno.
