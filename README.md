@@ -1,6 +1,6 @@
 # Laboratorio de Escenarios
 
-En el [portafolio](https://johangb.github.io) aparece como **Vektor FX**.
+**Español** · [English](README.en.md) · En el [portafolio](https://johangb.github.io) aparece como **Vektor FX**.
 
 Proyecto de portafolio que responde, con la TRM (pesos por dólar), una pregunta práctica:
 **¿qué rango de resultados es razonable esperar, y qué tan confiable es ese rango?**
