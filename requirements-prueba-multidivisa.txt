@@ -1,0 +1,10 @@
+# Entorno de la evaluación retrospectiva multidivisa (M3, Vektor FX).
+# Python 3.13.18 en Linux (entorno en la nube de la sesión de Claude Code).
+# El hash de entorno del prerregistro multidivisa cubre estas siete versiones y la de Python.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+statsmodels==0.15.0
+arch==9.0.0
+lightgbm==4.7.0
+scikit-learn==1.9.1

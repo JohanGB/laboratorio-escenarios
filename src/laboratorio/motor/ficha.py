@@ -35,9 +35,21 @@ def hash_archivo(ruta: str | Path) -> str:
     return h.hexdigest()
 
 
+def hash_contenido(ruta: str | Path) -> str:
+    """SHA-256 del archivo con los fines de línea CRLF convertidos a LF (como `hash_codigo`):
+    los mismos datos dan el mismo hash en Windows y en Linux."""
+    return hashlib.sha256(Path(ruta).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def hash_datos(archivos: Mapping[str, str | Path]) -> tuple[str, dict[str, str]]:
-    """Hash de los archivos de datos usados. Devuelve (hash global, {nombre: sha256})."""
-    por_archivo = {n: hash_archivo(p) for n, p in sorted(archivos.items())}
+    """Hash de los archivos de datos usados. Devuelve (hash global, {nombre: sha256}).
+
+    Desde el 8-dic-2026 usa `hash_contenido` (independiente de CRLF/LF), así que solo afecta a
+    fichas nuevas. Las fichas anteriores hashearon los bytes tal cual (`hash_archivo`) y se
+    reproducen en el commit de su etiqueta `corrida-<id>` (docs/reproduccion.md).
+    `hash_archivo` no cambia: es el SHA-256 literal que usan el respaldo y el motor.
+    """
+    por_archivo = {n: hash_contenido(p) for n, p in sorted(archivos.items())}
     return sha256_texto(canonico(por_archivo)), por_archivo
 
 

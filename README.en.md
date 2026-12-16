@@ -60,14 +60,25 @@ finding was published instead of hidden.
   continuous integration runs all of them except the two marked as slow (the exact number is in
   the Spanish README, where a test keeps it up to date).
 
-## What comes next: Vektor FX
+## Beyond the dollar: Vektor FX
 
 The lab is being extended into **Vektor FX**, a multi-currency version (EUR, MXN, JPY, CNY, CHF
 and BRL against the Colombian peso) in phases M0-M7. Done so far: repository hygiene (M0),
-multi-currency data with no gap-filling (M1) and a joint simulation engine with exact
-triangulation (M2). The new currencies get their **own preregistration** (M3) before any of their
-2020-2026 data are evaluated; that period is declared "partially seen", because half of every
-cross rate is the TRM, which was already seen.
+multi-currency data with no gap-filling (M1), a joint simulation engine with exact triangulation
+(M2) and a second preregistered test (M3), run **exactly once** on 9 December 2026.
+
+- One day ahead, quantile LightGBM beat its baseline in **5 of 6 currencies** (EUR, JPY, CNY, CHF
+  and BRL; CRPS/base 0.979-0.991). MXN was **not confirmed** (Holm p 0.088).
+- The improvements are small (0.9-2.1 %), and four of the five Holm p-values are 0.045, just under
+  the threshold. It is nearly the opposite of what was written down before opening the data
+  (success was expected in MXN and BRL), and it is published as it came out.
+- The 2020-2026 period was declared "partially seen", because half of every cross rate is the TRM,
+  which had already been seen.
+- Since 15 December 2026, forecasts are **sealed** weekly in `pronosticos/` and never edited. The
+  first formal evaluation needs at least 40 seals whose 63-day horizon has passed.
+
+Details (in Spanish): [preregistration](docs/prerregistro_multidivisa.md) ·
+[report](reports/prueba_multidivisa.md).
 
 ## Running it (Windows, PowerShell)
 
