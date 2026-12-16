@@ -6,3 +6,4 @@ data/processed/
 *.pyc
 *.egg-info/
 build/
+data/al_dia/
