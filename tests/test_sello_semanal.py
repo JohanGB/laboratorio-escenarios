@@ -20,7 +20,10 @@ PORTADA = ("<script>Tasa</script><h3>Tasa de interés de política</h3><span>Pr�
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU"
 TRM = "https://www.datos.gov.co/api/views/32sa-8pi3/rows.csv?accessType=DOWNLOAD"
 CSV_FRED = b"observation_date,DEXUSEU\r\n2026-12-11,1.1\r\n"     # CRLF: los bytes no deben cambiar
-CSV_TRM = b"VALOR,UNIDAD,VIGENCIADESDE,VIGENCIAHASTA\n3500,COP,15/12/2026,15/12/2026\n"
+TRM_API = W.REEMPLAZOS[TRM]
+CSV_API = (b'"valor","unidad","vigenciadesde","vigenciahasta"\n'
+           b'"3500","COP","2026-12-15T00:00:00.000","2026-12-15T00:00:00.000"\n')
+CSV_TRM = b"VALOR,UNIDAD,VIGENCIADESDE,VIGENCIAHASTA\n3500.00,COP,15/12/2026,15/12/2026\n"
 
 
 def _foto(carpeta: Path) -> dict:
@@ -32,7 +35,7 @@ class Mundo:
 
     def __init__(self, raiz: Path):
         self.raiz, self.ordenes = raiz, []
-        self.red = {FRED: CSV_FRED, TRM: CSV_TRM,
+        self.red = {FRED: CSV_FRED, TRM_API: CSV_API,
                     W.URL_BANREP: PORTADA.format(prox="18/12/2026", tasa="12,25").encode()}
         self.politica = "12.25"
         self.sello = SimpleNamespace(returncode=0, stdout="pronosticos/2026-12-14.json\n", stderr="")
@@ -87,6 +90,16 @@ def test_fuentes_salen_del_manifiesto_real():
     assert len(f) == 10 and f["trm_superfinanciera"] == TRM and f["eur_fred_dexuseu"] == FRED
     assert {u.rsplit("=", 1)[1] for u in f.values()} - {"DOWNLOAD"} == {
         "DEXUSEU", "DEXMXUS", "DEXJPUS", "DEXCHUS", "DEXSZUS", "DEXBZUS", "DCOILBRENTEU", "DTWEXBGS", "DFF"}
+
+
+def test_trm_de_la_api_queda_con_el_formato_original():
+    api = (b'"valor","unidad","vigenciadesde","vigenciahasta"\n'
+           b'"3502.5","COP","2026-12-12T00:00:00.000","2026-12-14T00:00:00.000"\n'
+           b'"3505.18","COP","2026-12-16T00:00:00.000","2026-12-16T00:00:00.000"\n')
+    assert W.trm_formato_original(api) == (b"VALOR,UNIDAD,VIGENCIADESDE,VIGENCIAHASTA\n"
+        b"3505.18,COP,16/12/2026,16/12/2026\n3502.50,COP,12/12/2026,14/12/2026\n")
+    with pytest.raises(ValueError):
+        W.trm_formato_original(b"<html>error</html>")
 
 
 def test_nombres_bytes_y_borrado_de_semanas_anteriores_sin_tocar_raw(mundo):
