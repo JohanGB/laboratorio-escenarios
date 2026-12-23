@@ -91,6 +91,7 @@ pip install -e ".[dev]"
 pytest -q
 $env:PYTHONPATH = "src"
 python -m laboratorio.motor compra_dolares --trayectorias 10000 --semilla 20240501
+python -m laboratorio.motor pagos_multidivisa
 ```
 
 **Reproducing the final test.** Hash verification (`python -m laboratorio.backtest final
@@ -127,7 +128,7 @@ tests/
 Key documents (in Spanish): [preregistration](docs/prerregistro.md) ·
 [decisions](docs/decisiones.md) · [assumptions](docs/supuestos.md) · [AI use](docs/uso_de_ia.md) ·
 [independent audit](docs/auditoria_independiente.md) ·
-[final-test report](reports/prueba_final.md) · [buying-dollars case](reports/compra_dolares.md)
+[final-test report](reports/prueba_final.md) · [buying-dollars case](reports/compra_dolares.md) · [multi-currency payments case](reports/pagos_multidivisa.md)
 
 ## Limitations
 
