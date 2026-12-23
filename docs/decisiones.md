@@ -648,6 +648,15 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   leer la portada del Banco. La próxima decisión es el 29-ene-2027.
 - **Segundo sello** (`pronosticos/2026-12-21.json`): lunes, primer día hábil, sin motivo fuera de día.
 
+## 22-dic-2026 · M3 (el sello pasa a la nube)
+- **Motivo**: el PC del autor no queda encendido los lunes por la noche, y un sello perdido no se recupera.
+- `.github/workflows/sello.yml` corre el mismo `herramientas/sello_semanal.py` en GitHub Actions, con hora
+  de Bogotá y el entorno del primer sello (Python 3.13.18, `requirements-prueba-multidivisa.txt`). Cuatro
+  intentos por noche, porque GitHub puede atrasar una hora programada. El sello se sube directo a `main`.
+- `herramientas/sello_de_la_semana.py` deja la ejecución en rojo si la semana debía tener sello y no lo tiene.
+- `data/sello/` versiona lo que no se descarga solo: SUAMECA y la última lectura de la tasa de política.
+  Las reglas del prerregistro (qué se sella, cuándo y con qué modelo) no cambian.
+
 ## 22-dic-2026 · M4 (semáforo de evidencia), delegada por el autor
 - `motor/evidencia.py` calcula el estado de cada divisa × horizonte con `data/respaldo/prueba_final.json` (USD) y el
   nuevo `data/respaldo/prueba_multidivisa.json`. Este último lo genera `motor respaldo_divisas` con las funciones
@@ -661,8 +670,9 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
 - El rango mostrado va del 5 % al 95 %. A 1 día es de `lightgbm_cuantiles`, cuyas colas quedan cortas; por eso
   la cobertura de la tabla se rotula como la del motor de escenarios y no la de ese modelo.
 - `reports/evidencia.md` usa cuantiles ya sellados: no pronostica de nuevo. No se regenera solo con cada sello.
-- Este cambio altera `hash_codigo` en `main`. Los sellos semanales salen de la rama
-  `m3-prerregistro-borrador` del equipo del autor y no se afectan; cada sello guarda su propio hash.
+- Este cambio altera `hash_codigo` en `main`, de donde sale el sello semanal desde el 22-dic. No toca nada que
+  pronostique (`modelos/`, `backtest/`, `pronostico/` y los datos quedan iguales) y el sello registra su hash sin
+  exigir que sea el mismo: los dos primeros ya difieren entre sí.
 - **M7, parte de texto:** título, aviso con la frase exacta de la regla 3, resultados de M3 y estado de la
   evaluación prospectiva en el README. Las secciones del resultado, la cifra delicada y las garantías no cambian de
   contenido. La captura y el enlace de la web esperan a M6.

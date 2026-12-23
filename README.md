@@ -74,7 +74,7 @@ el resultado (`pronosticos/`), y no habrá prueba formal hasta reunir 40 sellos 
   fuera de muestra la respalda o «sin respaldo fuera de muestra».
 - **Auditoría independiente** de la prueba final (`docs/auditoria_independiente.md`): sus
   hallazgos se corrigieron o quedaron cubiertos por pruebas (`tests/test_auditoria_h1.py`).
-- 513 pruebas automáticas (`pytest`), incluidas pruebas de fuga de información; la integración
+- 515 pruebas automáticas (`pytest`), incluidas pruebas de fuga de información; la integración
   continua de GitHub corre todas salvo las dos marcadas como lentas.
 
 ## Ejecutarlo (Windows, PowerShell)
