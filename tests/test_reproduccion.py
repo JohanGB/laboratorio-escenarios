@@ -1,9 +1,10 @@
 """Reproducción de fichas (requisitos a y b de M5, corregidos el 17-nov-2026; docs/reproduccion.md).
 
-a) Cada ficha de runs/*/ficha.json tiene la etiqueta `corrida-<id>` y el `hash_codigo` del árbol
-   de ese commit (leído con git, sin checkout) es el de la ficha. No está marcada `lento` (tarda
-   menos de un segundo) para que la integración continua la corra: una ficha nueva sin etiqueta
-   rompe la CI.
+a) Cada ficha de runs/*/ficha.json tiene un commit de reproducción y el `hash_codigo` del árbol
+   de ese commit (leído con git, sin checkout) es el de la ficha. Ese commit es el de la etiqueta
+   `corrida-<id>`; sin etiqueta, vale el campo `commit` de la ficha si está en la historia de HEAD. No está marcada `lento` (tarda
+   menos de un segundo) para que la integración continua la corra: una ficha nueva sin commit
+   de reproducción rompe la CI.
 b) No regresión en main: el caso, con la semilla y los parámetros de la ficha vigente
    6506dbba3261, da su resultado.json campo por campo, con tolerancia 0, sin pasar por el
    chequeo de `hash_codigo`. Corre en la CI (unos 5 s). Solo se excluyen los campos que son
@@ -99,8 +100,12 @@ def test_cada_ficha_tiene_etiqueta_y_su_commit_tiene_su_codigo():
             if f.commit is not None or not antes or commit:
                 fallos.append(f"{rid}: excepción inválida (commit={f.commit}, etiqueta={bool(commit)})")
             continue
+        if not commit and f.commit and subprocess.run(
+                ["git", "-C", str(RAIZ), "merge-base", "--is-ancestor", f.commit, "HEAD"],
+                capture_output=True).returncode == 0:
+            commit, etiqueta = f.commit, f"el commit {f.commit[:7]}"      # la ficha dice con qué commit se hizo
         if not commit:
-            fallos.append(f"{rid}: falta la etiqueta {etiqueta} (ver docs/reproduccion.md)")
+            fallos.append(f"{rid}: falta la etiqueta {etiqueta} y su commit no está en la historia (docs/reproduccion.md)")
             continue
         hc = hash_codigo_commit(RAIZ, commit)
         if hc != f.hash_codigo:

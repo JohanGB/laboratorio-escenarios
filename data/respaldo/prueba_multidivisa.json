@@ -1,4 +1,67 @@
 {
+ "canasta": {
+  "cobertura": {
+   "filtrada": {
+    "21": {
+     "cobertura": 0.968529222864,
+     "compatible": true,
+     "ic_inf": 0.905755660515,
+     "ic_sup": 0.996709977282,
+     "n": 1557,
+     "n_efectivo": 74
+    },
+    "63": {
+     "cobertura": 0.973667308927,
+     "compatible": true,
+     "ic_inf": 0.796483086078,
+     "ic_sup": 0.998987800301,
+     "n": 1557,
+     "n_efectivo": 25
+    }
+   },
+   "filtrada, bloque mediana": {
+    "21": {
+     "cobertura": 0.965317919075,
+     "compatible": true,
+     "ic_inf": 0.886062743253,
+     "ic_sup": 0.991560243629,
+     "n": 1557,
+     "n_efectivo": 74
+    },
+    "63": {
+     "cobertura": 0.970456005138,
+     "compatible": true,
+     "ic_inf": 0.796483086078,
+     "ic_sup": 0.998987800301,
+     "n": 1557,
+     "n_efectivo": 25
+    }
+   },
+   "sin filtrar": {
+    "21": {
+     "cobertura": 0.926782273603,
+     "compatible": true,
+     "ic_inf": 0.849321271457,
+     "ic_sup": 0.977698487671,
+     "n": 1557,
+     "n_efectivo": 74
+    },
+    "63": {
+     "cobertura": 0.929993577392,
+     "compatible": true,
+     "ic_inf": 0.739694157895,
+     "ic_sup": 0.990160409981,
+     "n": 1557,
+     "n_efectivo": 25
+    }
+   }
+  },
+  "pesos": {
+   "EUR": 0.333333333333,
+   "MXN": 0.333333333333,
+   "USD": 0.333333333333
+  }
+ },
  "cobertura": {
   "BRL": {
    "1": {

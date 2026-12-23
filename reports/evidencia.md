@@ -34,42 +34,42 @@ Hay 6 casillas respaldadas de 42, en estos horizontes: 1 (días hábiles). «Res
 | USD | 63 | ◐ Descriptivo | confirmatoria no aprobada; solo 25 ventanas independientes | 0,995 `#1387bf3af9` | 0,493 `#ab4f595e91` | 0,960 `#b470e9eb43` (0,80 `#74e483b946` a 1,00 `#3a25050041`) | 25 `#333f1fc8fe` |
 | USD | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 0,992 `#261271976a` (0,72 `#d056fc2c27` a 1,00 `#6885c4bc5a`) | 11 `#0954cae6d6` |
 | USD | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,932 `#e21c878bd1` (0,48 `#a77aa68fca` a 1,00 `#e03cb1472f`) | 5 `#f549e20b8c` |
-| BRL | 1 | ● Respaldado | hipótesis confirmatoria aprobada con Holm | 0,991 `#a7c113b92c` | 0,045 `#a3a9bd960a` | 0,949 `#04fd635c45` (0,94 `#c0e8a24c78` a 0,96 `#acdb10ec72`) | 1.557 `#31571a9475` |
-| BRL | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,956 `#ae4a9ed3d1` (0,93 `#7055be3aab` a 0,98 `#affd1b3121`) | 311 `#29d1ca22cb` |
-| BRL | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,981 `#55d791212a` (0,93 `#68f9634679` a 1,00 `#46da27aae5`) | 74 `#76e11faf9c` |
-| BRL | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,980 `#61256a272f` (0,86 `#55b90bb2e6` a 1,00 `#26d62f337d`) | 25 `#a90ae8daf3` |
-| BRL | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 1,000 `#67abb0e214` (0,72 `#3e1d1da25e` a 1,00 `#94e5025e74`) | 11 `#564a775313` |
-| BRL | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,996 `#03672854c3` (0,48 `#a31c762358` a 1,00 `#cb8316bf3d`) | 5 `#d7c33185c4` |
-| CHF | 1 | ● Respaldado | hipótesis confirmatoria aprobada con Holm | 0,988 `#e14f242c7d` | 0,045 `#e7379b4171` | 0,950 `#4793b5fd21` (0,94 `#601c67aad7` a 0,96 `#e443f179f2`) | 1.557 `#488793ebd0` |
-| CHF | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,949 `#98f617f61e` (0,92 `#cd61077435` a 0,97 `#987c2e8f62`) | 311 `#a23fbea9a8` |
-| CHF | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,929 `#3f9da53318` (0,85 `#c78a92a16e` a 0,98 `#266e3a8d84`) | 74 `#74584403a9` |
-| CHF | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,954 `#b4e4f914e5` (0,80 `#b3e9ffa4be` a 1,00 `#bd22cd3b4a`) | 25 `#7e3a036ac2` |
-| CHF | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 1,000 `#9d38277f8d` (0,72 `#edd1b1e232` a 1,00 `#dc4054a707`) | 11 `#e9c509151a` |
-| CHF | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,942 `#f50ef44ac8` (0,48 `#5fa57c5fd5` a 1,00 `#3cc73b3836`) | 5 `#41cec40098` |
-| CNY | 1 | ● Respaldado | hipótesis confirmatoria aprobada con Holm | 0,979 `#6d742321be` | 0,001 `#764f18f680` | 0,952 `#605a0b1ea8` (0,94 `#beca3fcbdc` a 0,96 `#b44b321a0d`) | 1.557 `#34d485d488` |
-| CNY | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,958 `#846cd0b412` (0,93 `#bc0efec3ff` a 0,98 `#2b05baf48b`) | 311 `#98e3b63deb` |
-| CNY | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,953 `#2c8d3718bb` (0,89 `#80a384fc79` a 0,99 `#94fc4777bc`) | 74 `#5864c13ae1` |
-| CNY | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,952 `#64cadd69a9` (0,80 `#82c287da4a` a 1,00 `#d013ee737c`) | 25 `#3f3b48e734` |
-| CNY | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 0,968 `#f030af4070` (0,72 `#c77857378a` a 1,00 `#a6b2d8e68e`) | 11 `#6b48832c6a` |
-| CNY | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 1,000 `#1187563dad` (0,48 `#19bdefc9c4` a 1,00 `#9319cb52ac`) | 5 `#76fc766c7b` |
-| EUR | 1 | ● Respaldado | hipótesis confirmatoria aprobada con Holm | 0,987 `#6c1651ce1a` | 0,045 `#67bbe4a49f` | 0,949 `#cfb17b8cb7` (0,94 `#19cf2f8ea0` a 0,96 `#26c97083eb`) | 1.557 `#86443b8faf` |
-| EUR | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,947 `#281a515c43` (0,91 `#7d44a58d6b` a 0,97 `#592050a44b`) | 311 `#a257022cd6` |
-| EUR | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,945 `#afd7539a5c` (0,87 `#dc3f16d3a9` a 0,99 `#03b2ba9e1d`) | 74 `#60046e6f70` |
-| EUR | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,956 `#b530e4f2c7` (0,80 `#97dafa949d` a 1,00 `#078b1bbc70`) | 25 `#1816bfe89d` |
-| EUR | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 0,998 `#fc3502fd9d` (0,72 `#ee75eba108` a 1,00 `#bde8be7a3a`) | 11 `#8d024c17f9` |
-| EUR | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,954 `#9049fcce42` (0,48 `#9eb4df851b` a 1,00 `#0711482f84`) | 5 `#923aad2ae1` |
-| JPY | 1 | ● Respaldado | hipótesis confirmatoria aprobada con Holm | 0,988 `#8218c89fb7` | 0,045 `#90f14b9508` | 0,952 `#d7afc1a215` (0,94 `#7c784002e9` a 0,96 `#0273dd5541`) | 1.557 `#1f82000e54` |
-| JPY | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,944 `#894ec3fbff` (0,91 `#ba552394ab` a 0,97 `#3cc530bf0b`) | 311 `#e0601d07b4` |
-| JPY | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,938 `#b9a017f8e6` (0,85 `#f061ad2adf` a 0,98 `#47727cc31e`) | 74 `#6d72c3e3c8` |
-| JPY | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,916 `#8fedd3bb9c` (0,74 `#f4f0b1e1f8` a 0,99 `#45592a0afb`) | 25 `#7fb6fe0f34` |
-| JPY | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 0,944 `#c5210f8ad6` (0,59 `#a38c3af9a1` a 1,00 `#4d1bf35625`) | 11 `#881e55e7b6` |
-| JPY | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,873 `#96d35bb6d3` (0,28 `#28c6a570b8` a 0,99 `#d637ecc8ed`) | 5 `#4db2a0eee7` |
-| MXN | 1 | ◐ Descriptivo | confirmatoria no aprobada | 0,993 `#cd3cb48ca0` | 0,088 `#62e7d2d091` | 0,954 `#65c45d7fa5` (0,94 `#636c40e2af` a 0,96 `#81ade39f74`) | 1.557 `#80f93b7254` |
-| MXN | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,960 `#044071fd00` (0,93 `#86872ba06d` a 0,98 `#d2a1c7bb76`) | 311 `#f8f7128535` |
-| MXN | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,970 `#8f9af5effa` (0,91 `#fbb73072df` a 1,00 `#73a783e8a0`) | 74 `#c358e92fe9` |
-| MXN | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,992 `#f7629582a5` (0,86 `#81a5b8bd84` a 1,00 `#63ed09545c`) | 25 `#6f843378e6` |
-| MXN | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 0,990 `#1f7ac42264` (0,72 `#ae3a376f8c` a 1,00 `#f4480c7724`) | 11 `#b582c0bcf0` |
-| MXN | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,996 `#7c270af984` (0,48 `#319b6cf7ea` a 1,00 `#121cf02fd1`) | 5 `#f6463caabc` |
+| BRL | 1 | ● Respaldado | hipótesis confirmatoria aprobada con Holm | 0,991 `#9e938cc294` | 0,045 `#521b030f9c` | 0,949 `#f7853b2053` (0,94 `#15e910c6ab` a 0,96 `#c04f7b10f4`) | 1.557 `#8a660925fe` |
+| BRL | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,956 `#4d63ae44bc` (0,93 `#b46e5d9f93` a 0,98 `#577010a97a`) | 311 `#5b1027aee4` |
+| BRL | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,981 `#8dae8442c6` (0,93 `#01bb3e913b` a 1,00 `#cca60bab1c`) | 74 `#e3d34351b2` |
+| BRL | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,980 `#4c9c520f92` (0,86 `#743089cf51` a 1,00 `#80e91fa5f8`) | 25 `#d57dd88fad` |
+| BRL | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 1,000 `#3ac77ade3e` (0,72 `#30ff8495ea` a 1,00 `#e0e1a35829`) | 11 `#6efb9af355` |
+| BRL | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,996 `#f5de36c4f5` (0,48 `#c31687379a` a 1,00 `#b308b418b5`) | 5 `#b65b4e8bca` |
+| CHF | 1 | ● Respaldado | hipótesis confirmatoria aprobada con Holm | 0,988 `#b70a8b7eea` | 0,045 `#a5362d4604` | 0,950 `#9c761301e2` (0,94 `#8a86235d27` a 0,96 `#b3a5787da5`) | 1.557 `#7da8e38ea3` |
+| CHF | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,949 `#58c57ebc59` (0,92 `#5663a33c91` a 0,97 `#16d8b44846`) | 311 `#877807b63f` |
+| CHF | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,929 `#b75edb28bc` (0,85 `#e65df2c723` a 0,98 `#2195d2ed5e`) | 74 `#c0a1099c1e` |
+| CHF | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,954 `#09b870abfa` (0,80 `#1b522c1843` a 1,00 `#86c0b46a3d`) | 25 `#1157fdd6f2` |
+| CHF | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 1,000 `#70ac0926a7` (0,72 `#4a85f320a2` a 1,00 `#ebfe41200d`) | 11 `#d968c86a80` |
+| CHF | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,942 `#6d46af4858` (0,48 `#4a9d89f991` a 1,00 `#5868e5fdfc`) | 5 `#e8f8e9f2a7` |
+| CNY | 1 | ● Respaldado | hipótesis confirmatoria aprobada con Holm | 0,979 `#ebeeb84141` | 0,001 `#ec48bac4e6` | 0,952 `#b58cebe162` (0,94 `#6796aeb69a` a 0,96 `#0e3e79cbd4`) | 1.557 `#68c08cde8c` |
+| CNY | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,958 `#acda036e16` (0,93 `#bb980b7ee9` a 0,98 `#d29ea69aa0`) | 311 `#6d3628e410` |
+| CNY | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,953 `#a9931f8687` (0,89 `#e806073681` a 0,99 `#87f8aa8ce2`) | 74 `#ee268d4da1` |
+| CNY | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,952 `#a2aa276c76` (0,80 `#0beb37fb1a` a 1,00 `#0d02b48f8d`) | 25 `#2982e501b7` |
+| CNY | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 0,968 `#99ad24cd0a` (0,72 `#045336496d` a 1,00 `#369bf27a28`) | 11 `#957272a58f` |
+| CNY | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 1,000 `#03501a9a41` (0,48 `#1ab0ac7ac5` a 1,00 `#13ed089498`) | 5 `#68e3fe19d9` |
+| EUR | 1 | ● Respaldado | hipótesis confirmatoria aprobada con Holm | 0,987 `#6ab07ee46f` | 0,045 `#73ef422895` | 0,949 `#a9a4a4becb` (0,94 `#0cfce990a4` a 0,96 `#d646e94b38`) | 1.557 `#b2b6d9503d` |
+| EUR | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,947 `#6499316f11` (0,91 `#2e4f8ca540` a 0,97 `#0eb3548335`) | 311 `#ca8590e694` |
+| EUR | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,945 `#e7eaa6a1f4` (0,87 `#f245bc4015` a 0,99 `#27f39b90f0`) | 74 `#979084ceee` |
+| EUR | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,956 `#34a1bed5eb` (0,80 `#d6cd63eda9` a 1,00 `#d92544d94c`) | 25 `#2c026709d9` |
+| EUR | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 0,998 `#09ca3ed581` (0,72 `#5c063a7917` a 1,00 `#d6d5c29c7f`) | 11 `#d57e39d84f` |
+| EUR | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,954 `#34c06f4146` (0,48 `#88b86cc8ea` a 1,00 `#8717aa5859`) | 5 `#aee0f089e4` |
+| JPY | 1 | ● Respaldado | hipótesis confirmatoria aprobada con Holm | 0,988 `#28cfa26af9` | 0,045 `#8ef56ad9c9` | 0,952 `#16072f48ca` (0,94 `#782bbc0688` a 0,96 `#09ab4544c5`) | 1.557 `#86680b749d` |
+| JPY | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,944 `#0b705d8340` (0,91 `#3a74c459ea` a 0,97 `#49317211b9`) | 311 `#e612cc5a19` |
+| JPY | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,938 `#9d102e3fc2` (0,85 `#4d1d7e6c7e` a 0,98 `#52a505f68a`) | 74 `#3209822562` |
+| JPY | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,916 `#a67e73ab45` (0,74 `#d3f9c24521` a 0,99 `#cf915415b7`) | 25 `#5b36a64f37` |
+| JPY | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 0,944 `#14e2d6fb29` (0,59 `#f8d92a2abb` a 1,00 `#a933cd677f`) | 11 `#4aab3b5d54` |
+| JPY | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,873 `#09642c6680` (0,28 `#5bf939cbdd` a 0,99 `#41bedd655a`) | 5 `#b2170084cb` |
+| MXN | 1 | ◐ Descriptivo | confirmatoria no aprobada | 0,993 `#6171ee3dbd` | 0,088 `#7939df3238` | 0,954 `#1f9b3d57b2` (0,94 `#dae562b815` a 0,96 `#be0d3949d8`) | 1.557 `#148c107a8e` |
+| MXN | 5 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,960 `#16a1c1dfb9` (0,93 `#678111f4ab` a 0,98 `#450f0eb971`) | 311 `#9356ea7e7b` |
+| MXN | 21 | ◐ Descriptivo | sin prueba confirmatoria | — | — | 0,970 `#289aec231d` (0,91 `#5f0c2494ed` a 1,00 `#7ed2812600`) | 74 `#aab0401470` |
+| MXN | 63 | ◐ Descriptivo | sin prueba confirmatoria; solo 25 ventanas independientes | — | — | 0,992 `#946e54ef54` (0,86 `#3a74dbdfc6` a 1,00 `#a558c878ea`) | 25 `#77d5b0fc3e` |
+| MXN | 126 | ◐ Descriptivo | sin prueba confirmatoria; solo 11 ventanas independientes | — | — | 0,990 `#4a48b34c70` (0,72 `#d33ece045a` a 1,00 `#f4cd594006`) | 11 `#b9a87da9ac` |
+| MXN | 252 | ◐ Descriptivo | sin prueba confirmatoria; solo 5 ventanas independientes | — | — | 0,996 `#14e1e16e95` (0,48 `#50f72eadef` a 1,00 `#0b529c1705`) | 5 `#265e9b0736` |
 
 La cobertura es la del motor de escenarios (`bootstrap_est_filtrado`), no la del modelo de la confirmatoria.
 
@@ -234,159 +234,159 @@ Pesos por unidad de la divisa. La mediana aparece solo en las casillas respaldad
 | `#c55eb4b3d8` | dato | respaldo/prueba_final.json#confirmatorias;motor=bootstrap_est_filtrado;h=5;campo=relativo | `c55eb4b3d8716ddfde686443eda418a9588a6b550125a18492427610067e48c2` |
 | `#ab4f595e91` | dato | respaldo/prueba_final.json#confirmatorias;motor=bootstrap_est_filtrado;h=63;campo=p_holm | `ab4f595e9154c9183fbdd51604d55e5df24af9aa828b4b8665baa02d6e4c34cf` |
 | `#1387bf3af9` | dato | respaldo/prueba_final.json#confirmatorias;motor=bootstrap_est_filtrado;h=63;campo=relativo | `1387bf3af9f5fd8649a8c6f3f45e0c1e1347700d9eb4683c8e6cc3d5f3d4f87a` |
-| `#67abb0e214` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `67abb0e214b87f78983ce02e1e95964c5f4f3d871bf6282e9da6f791ae0aadd8` |
-| `#3e1d1da25e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `3e1d1da25e397f9fa86e26a95e74b9cc2f38394bb538dbcd14bf11caa821ae64` |
-| `#94e5025e74` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `94e5025e74d14aa11b03f5a149838b531ac1259cae8fd326267bcee0486dd5a8` |
-| `#564a775313` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `564a775313309ca85f6d7f48aac21ccd811cf0557d761612287f5a11fa90bc7e` |
-| `#04fd635c45` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `04fd635c45671315435836927455d9d3af1d4410c5ded2bde11e02dac0fc0a3a` |
-| `#c0e8a24c78` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `c0e8a24c78b9cc2b1658b8a1834f18348291983b0c327de3d8d0bb7b07d1e7cf` |
-| `#acdb10ec72` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `acdb10ec72441b4a179d01e1d7ae0ad4e55e07645fdc76e11808d1ca54413cee` |
-| `#31571a9475` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `31571a9475841cf2537018490e7760038c083a319c921cd891ce0281020e1e1e` |
-| `#55d791212a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `55d791212a28bb491aed267122df2dbcf5adfdf3fb0a59a2355d73698fc62011` |
-| `#68f9634679` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `68f9634679c58b6ea76bab3cac54bf315ee7ab8675a6f37f1a644ba44333cc67` |
-| `#46da27aae5` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `46da27aae514302d554cbc7d276350a3b92d809f8a3fbd06c25a1e99605b730d` |
-| `#76e11faf9c` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `76e11faf9ce117ca3c5970f72d4bde3682b55899df06d59e811d88538f49c825` |
-| `#03672854c3` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `03672854c3de01701753b3baea30db59f317c2a72ada09ec60ae9769b7dbda23` |
-| `#a31c762358` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `a31c7623586e1e16844290e47a25c281b2950b75b27489ac1624fa6330ca5768` |
-| `#cb8316bf3d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `cb8316bf3de78f63e07180f8265970eea2e612aea744a55ad706d83f162ec56e` |
-| `#d7c33185c4` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `d7c33185c4437a0d2c6f0369493feb6e9e4494b93d0ca524cb9cfe910fe37052` |
-| `#ae4a9ed3d1` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `ae4a9ed3d1d9b30c5567c222c532a01694dfb35b6681b807a935e90e834991a0` |
-| `#7055be3aab` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `7055be3aab8935bc0b3b4818d4e72920e57581adc9f26c94d4203859a5b58fe3` |
-| `#affd1b3121` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `affd1b3121f7388061a3503d0c08d41cc927e3baf5603e3e65d5525999bfa217` |
-| `#29d1ca22cb` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `29d1ca22cbcbead0b960d119e10738a46cb901ce14b1c8e41b0f03a4f104f35a` |
-| `#61256a272f` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `61256a272f8f95a53ba73248b3e38618af47f59963610306b50fb9065307f8cf` |
-| `#55b90bb2e6` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `55b90bb2e67dab5000c969b945167a9959948ef10fa9d1017c8265a36da9031d` |
-| `#26d62f337d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `26d62f337d0625f88afe415c997037e50b575664087fb7d77cfe999a58cc5744` |
-| `#a90ae8daf3` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `a90ae8daf3e163b467220424dfb6451460fa06d27b861b8bda2c5c7990813490` |
-| `#9d38277f8d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `9d38277f8df87e56ba25fce77940fd5315cc362c4f8a2d76d36638d2228130db` |
-| `#edd1b1e232` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `edd1b1e232f8962707e9dfa59acf18a07104d32a1beb27a9a95d924b0e5e8c2a` |
-| `#dc4054a707` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `dc4054a707c206843813a7ddfad59c1c5d78c3c7d2e594e3e2b5a07c80695241` |
-| `#e9c509151a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `e9c509151ad9864a1005354c288c82f2c3d402216b0f60349b673ff858d45da3` |
-| `#4793b5fd21` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `4793b5fd21ad358ac8435dd433874998b3b77351a7889c2c243e3b044e1df407` |
-| `#601c67aad7` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `601c67aad760829d609a7be497adef0840c60b1c714dd3fcf11955833dcc4322` |
-| `#e443f179f2` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `e443f179f28ef18bd266d20cc0fdec25eca53cc04dbab110c363633ba0c41664` |
-| `#488793ebd0` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `488793ebd08ce155168ecd29f64d7558220929e40b125edab5f23e6ba139ba83` |
-| `#3f9da53318` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `3f9da53318dad4809030ae24326e79501707384d10b671e1ba0d911ceaf57258` |
-| `#c78a92a16e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `c78a92a16e1ddc2243017f83a844dd49143ae1a83c3246de0e3f1b42bb001814` |
-| `#266e3a8d84` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `266e3a8d848fc19a9a9cb9d6f0e4cfb52ff036e6a4f63163bf98f164212d6de2` |
-| `#74584403a9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `74584403a972d90e306e5bf7325415994576a80e2006ae2b3832854449d7eeaa` |
-| `#f50ef44ac8` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `f50ef44ac8e6128cc09584a1a169a66a2dd40f4815cfbc88483719ce1078263c` |
-| `#5fa57c5fd5` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `5fa57c5fd5a0d59021107d107b3be549a3f248ab918cdc8c599b3d59d780835a` |
-| `#3cc73b3836` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `3cc73b383664814828e3c04c0494b4db982f3be869b70bb968b62b1042ecae47` |
-| `#41cec40098` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `41cec40098106590f5fe70c07c299e65023f109c852eed421abad45f7f10e84f` |
-| `#98f617f61e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `98f617f61e5bf79d6a049e68a841fdcaff5e5522d68620a8a4d2c66fb0b37c7c` |
-| `#cd61077435` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `cd610774356dfa0f1a778c00516e315fab0356ee2fdeb643b10c71f1e97e5b19` |
-| `#987c2e8f62` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `987c2e8f629bd2a5d0433e6dba3aa8fd23735f340b7605e6dee6be7fb3912c33` |
-| `#a23fbea9a8` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `a23fbea9a8bd3ea4eda63c2d1c2bbf6e41da6c6376743c88a9b531302b8f0fcf` |
-| `#b4e4f914e5` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `b4e4f914e56e053252c1dbf86caf47372256bb03d92a64af6210326db5cdbadd` |
-| `#b3e9ffa4be` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `b3e9ffa4be0dad104622f58c14456ecd7b94ad67e140c6dbfc91567996e1085c` |
-| `#bd22cd3b4a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `bd22cd3b4a5e519236fc34389eb00ef0145a10d3f4cf188a6de17e96683af559` |
-| `#7e3a036ac2` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `7e3a036ac2d295f65e25d64cfd315c28209dcacb1de9fb615f79b4e10b0fccd3` |
-| `#f030af4070` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `f030af4070b753d964be9f889dedd889a7b27068e468c369d33e0ea88a03a082` |
-| `#c77857378a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `c77857378ad278fca72cc5c2c710a8f9efdc1c640151e538e34696480abc1d1b` |
-| `#a6b2d8e68e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `a6b2d8e68e98e726d128c2fc90657cce72973a5a48b84a6f6afa60d6300c06e7` |
-| `#6b48832c6a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `6b48832c6a40310c228f786780821b7a5cd8a85b6d85692b7af72c70fe694bba` |
-| `#605a0b1ea8` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `605a0b1ea8fda9513d33c6c2c6412e83137282878f6409de3f588d866fd09db2` |
-| `#beca3fcbdc` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `beca3fcbdc40bb3103b7ff1fede097361f1e28f04c6e6f0bbcaeb1535112b137` |
-| `#b44b321a0d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `b44b321a0db1c42e72c0443309e2b4601075edf8501919eaff0a672813ffaa6e` |
-| `#34d485d488` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `34d485d488ea4c7eb2179dfb8b03b42bf262910592540e263ff95aa4b1ab2184` |
-| `#2c8d3718bb` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `2c8d3718bb01ac5b9f71ee3f846441cef5b2c59304f5e676de2d0c9e65742cfe` |
-| `#80a384fc79` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `80a384fc797b3680edd4297639a0feed51150976323748d79f423b7df5d819ae` |
-| `#94fc4777bc` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `94fc4777bc7be00339b09b4745bb6684cbb7388ae522889f966a0dc8e2998bf9` |
-| `#5864c13ae1` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `5864c13ae1ea35c9c44d83a0f31f2af85b6c39ca83ac550ba4ca0811e9152121` |
-| `#1187563dad` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `1187563dad8e193ef4fed320d7b95ad0b970810decff59dd1023cf74666994f8` |
-| `#19bdefc9c4` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `19bdefc9c4e29f44fc730507c6d4bdb9c98590517ede940b82a1c48e264a8277` |
-| `#9319cb52ac` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `9319cb52ac069263e2cb1b89111845bf3dcc26865cd2f2bc8168b14156c53c44` |
-| `#76fc766c7b` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `76fc766c7ba469bf7ef962989e57d8e5edfe145f38e4834d536f5daad89a1848` |
-| `#846cd0b412` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `846cd0b4126cdff7b4bdf319403700c409472eaeed7585552c624ec613b1b119` |
-| `#bc0efec3ff` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `bc0efec3ff8bbeafc0d6e759e88af50ce20d0d84fbc621e3b25c082b695d998b` |
-| `#2b05baf48b` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `2b05baf48b7bf4b79d267d49ccdd100f2955f33a7efa4fdb55f551f71d63abc7` |
-| `#98e3b63deb` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `98e3b63deb9122e7f7b5b27b1db326220c67dfb1b3e6831b5a8500fb58d43f1c` |
-| `#64cadd69a9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `64cadd69a9d998bc00b2d51961a626e1dcf5dc461ab139aa450400036432bc68` |
-| `#82c287da4a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `82c287da4a71422bcd8673e9be088222c84381c5ce4a3163db6abc4a185c6c27` |
-| `#d013ee737c` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `d013ee737c36f837a763c4062d0a410c0cdfccc2faae9a31af5c81795863ed0a` |
-| `#3f3b48e734` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `3f3b48e734191025ef863ffedab31dd6101f2a184154081b2bffb87febc4c7c8` |
-| `#fc3502fd9d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `fc3502fd9ddb454ce21060667dfdac0c67acf60e2fab34d2ddac577f9cab888d` |
-| `#ee75eba108` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `ee75eba108d1e5fb02a068d3a1f0d2f23e78903655540bbd3fd0e893b3de3210` |
-| `#bde8be7a3a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `bde8be7a3ae5dd8b321bb1c66733e7d92e8c55009287736c9aca45c83d6eff21` |
-| `#8d024c17f9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `8d024c17f9567109e00859fbbff9b0f7e3c143c12106a34e84f53f71d0eb8cfc` |
-| `#cfb17b8cb7` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `cfb17b8cb7757fad142899bf764d0acdb39aecb488654fead5e791046d3be96e` |
-| `#19cf2f8ea0` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `19cf2f8ea0ce1fec3f4233d6ba7f4771c35aa7fa5478343e8ecdd5dd6778aee8` |
-| `#26c97083eb` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `26c97083ebbb715596c525ed95986baf5db1951286e6d06a199de6083eb26f11` |
-| `#86443b8faf` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `86443b8faf9becc81b1676fe25785948d93a375cb565a287b8f3aa7d5e0ef1de` |
-| `#afd7539a5c` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `afd7539a5cd87ac9b1a00174fb9cee7438ea40bfdaee89d4bb3f2c11d5d8fc5a` |
-| `#dc3f16d3a9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `dc3f16d3a9da1369ecf0d4adf363dfdb877e9ccd034832dc55429f49e607fdd7` |
-| `#03b2ba9e1d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `03b2ba9e1d96a238755032e5a333e44f030b6a37980484f0a1e8930ea63887f2` |
-| `#60046e6f70` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `60046e6f703ddc18107f34fa1307fb3956e45731e3e753033939895793fbf53e` |
-| `#9049fcce42` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `9049fcce4210edd214a37590660d6a16bbb53ec53c8230a1d356cff23db9364b` |
-| `#9eb4df851b` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `9eb4df851b264ddae2f5ec46b44746f663810912a97f01c8afd8c119b81fe948` |
-| `#0711482f84` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `0711482f844f7921c491d9c6a55a0c177323b2054bba7ae14a3e6fe8cd4df1aa` |
-| `#923aad2ae1` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `923aad2ae1bc2a3f8e0cf3c22299b643816be565def6cb07cd1e68bd2fef155f` |
-| `#281a515c43` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `281a515c43b9847b9e035ef4dd5af19498e4bca29e306de0fa793f37670dea4d` |
-| `#7d44a58d6b` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `7d44a58d6bfff7f74423bbfd1a5faad844816afaa9e2c89737dec939737e30af` |
-| `#592050a44b` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `592050a44b6d89f8962dd5fd18dbf208ffb965d389682849843cb6737af571c8` |
-| `#a257022cd6` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `a257022cd6b38faf38526c107a99b521d13729d0f938ae982d39b80b9b80206d` |
-| `#b530e4f2c7` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `b530e4f2c7d323000e7368f905c5b29ec704a65628af62fab323d486b279ec72` |
-| `#97dafa949d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `97dafa949d1e73f33e1f83ad6b8fb05606e838f9222b7af945d89441886eb926` |
-| `#078b1bbc70` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `078b1bbc7096dbf660db0175c95d8f64649fbbfdee9eb0c9593c5819144a193d` |
-| `#1816bfe89d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `1816bfe89d851152fb34e940f15ac3d2d70189baeb65417d16ec38d6e3b5ead4` |
-| `#c5210f8ad6` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `c5210f8ad6116e567b1c0b24bec79f0e7cc07a1f5e59da9922e9b4c93ff5847d` |
-| `#a38c3af9a1` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `a38c3af9a151145b161caee747210a3e460c2542f54154742d7194f44aad8428` |
-| `#4d1bf35625` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `4d1bf35625be8d37176a97cd27a2592039586ec2adaf81121465c58130562777` |
-| `#881e55e7b6` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `881e55e7b66bbb0587a0875032ebdc5612ca2fab13b7be4622b4c058fde6ece1` |
-| `#d7afc1a215` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `d7afc1a21573c29e8e803ab211d05a241bdc3b6bb25ff61e94fdc3651822fbb2` |
-| `#7c784002e9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `7c784002e9d42de17d74757735f413583437d343d25bdaa0c620b8d7a907585d` |
-| `#0273dd5541` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `0273dd554105e8465e4c38f6ad3266092c8f758fcd0a6c6563b8c47888afe024` |
-| `#1f82000e54` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `1f82000e54b723855c60a2bdb557b3cea912cfe2bbd848188711923d59de17db` |
-| `#b9a017f8e6` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `b9a017f8e6cb406430ea6711ec3461959171c45b4918a116784c2fdc24a811c4` |
-| `#f061ad2adf` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `f061ad2adfaaaae5647e30ee6501b7a098b125b5d2588e1d9c48334b74b14432` |
-| `#47727cc31e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `47727cc31ef3c1605da1a15aaa6d987521dd01e81b599d862365f2b9cbbe0086` |
-| `#6d72c3e3c8` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `6d72c3e3c863332aaedee8638c64df452396834b8eb9ff655af2d94093c01880` |
-| `#96d35bb6d3` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `96d35bb6d36dccf2a57e8b77b7872f13e026409abca6cf23d607586d26a497c2` |
-| `#28c6a570b8` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `28c6a570b8a333f29d595168d07f1d6ec3a1f1ec12c50f63dee42e6c94903a47` |
-| `#d637ecc8ed` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `d637ecc8edc083ad4444d5948321807cea786725f1caca5ae1345716f9b7e8a0` |
-| `#4db2a0eee7` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `4db2a0eee7bcf559162de93d93ec9fb44f67afc294dc8697c3b591536777f292` |
-| `#894ec3fbff` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `894ec3fbff074521a3f9aa07422716805cc450d60f4b7a712f1d01deade9f258` |
-| `#ba552394ab` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `ba552394ab01c9011e3854f9d8f69bca48be5cc50d3dbbd669d4c3e7c7812332` |
-| `#3cc530bf0b` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `3cc530bf0b9be95f611e448580bc7c5e91d7acf3cdeb9a961f6c0b2de5425efc` |
-| `#e0601d07b4` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `e0601d07b40e776e228399f82a9b67d6ee7dca62373bb9e4a4d3ae9f8349d5c1` |
-| `#8fedd3bb9c` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `8fedd3bb9c10952bc808553098d2d5bc6989e33b9718f5f55e196e5924386322` |
-| `#f4f0b1e1f8` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `f4f0b1e1f87c3fef4801eb0d24cb63ce78ce4a7972c0a21999288dc68d54d1cd` |
-| `#45592a0afb` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `45592a0afb8448651d0c44863757c067acd86aa1157b8eb01732a487916e4c9e` |
-| `#7fb6fe0f34` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `7fb6fe0f345adef83b03faa81710dd06c61c35c7b1c3f34fc1ae1a1cee650f68` |
-| `#1f7ac42264` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `1f7ac422645de0b51abf21c4d88409d32d2fbadcbdbe0d5057a01ffe4d7b953f` |
-| `#ae3a376f8c` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `ae3a376f8c2395c17553af39bc070f31d982d17c1e24212886eda39b1b5abd74` |
-| `#f4480c7724` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `f4480c772481d7e33443b06d45ac504207a58725315c9c0f85fcb83dc19a2dcd` |
-| `#b582c0bcf0` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `b582c0bcf06bf073c5f97214fe4a5f4ae05aac6d6b6cee47f22acf19e11eb746` |
-| `#65c45d7fa5` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `65c45d7fa527698cd2f8e921b9395fe34c289ae12f997e8998bd53d3920cb535` |
-| `#636c40e2af` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `636c40e2afe63a6bf5a82bf3c765c5886bbd2410727b88597db1a962bc385ca9` |
-| `#81ade39f74` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `81ade39f740c7a9900f665e77c00654f9dad0a84a07cddabd363997422c032d0` |
-| `#80f93b7254` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `80f93b7254b7feb9357bc48c62a5baa7a8bc5625034d6bf38b63148c25484ee7` |
-| `#8f9af5effa` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `8f9af5effacc587bef24b6de2e5c150aaf9aed64c63737d53d8d23c7553347fc` |
-| `#fbb73072df` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `fbb73072df4bad8117e6d9648c45a3713962b4c9ed26483a197b9b61ffe4b3f7` |
-| `#73a783e8a0` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `73a783e8a04e9374f25da1747a7ed6d685ac68e416f9b25b79a5d27e46f9bdd2` |
-| `#c358e92fe9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `c358e92fe9abf0fd248d02d8dcce9f73a61cec2f98cc2f80e195e67e5c1cefc7` |
-| `#7c270af984` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `7c270af9846d0895fd87244c0bd46b305bb88da4a1f57fbd943b734c7cb35594` |
-| `#319b6cf7ea` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `319b6cf7eabf41aae0e42a8363d2aa65c67549494974559930f7d948b4769b5d` |
-| `#121cf02fd1` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `121cf02fd19417c82ecdcbacf4f38ec665401fb8c809578ef4e77f3b3a8b9107` |
-| `#f6463caabc` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `f6463caabc3568f5b40a7322d830eb904d9b413f171cbd3b31062428acb069df` |
-| `#044071fd00` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `044071fd00a92079f3b0cc02e00ed0ce33f8de7953cd1863b93818a10cfb5b55` |
-| `#86872ba06d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `86872ba06d4c3be7253382887b72842e0b88c96bcbb7f4cac5f34279b0e36fd6` |
-| `#d2a1c7bb76` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `d2a1c7bb7644f382d511371de41006086857eef32e1fb4fb98aa1b66066b5113` |
-| `#f8f7128535` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `f8f7128535b35dbfd544e34d86fd15f3cf3a3eb5b759f33293961723064b9b34` |
-| `#f7629582a5` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `f7629582a53d049bdbda8db3d575d8acf1040becddaacbb9b3fc13498027c992` |
-| `#81a5b8bd84` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `81a5b8bd84da87fc6d5876dc2fbcc5ed8dc3d9f5d44872aa04aff42ccd12449d` |
-| `#63ed09545c` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `63ed09545c8d9fd826ee402a5c1000c6b63ece1fad314dcd54740c7b57d4c631` |
-| `#6f843378e6` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `6f843378e65a16f991082d2650279e371d048c1da32058ef02d05aa343b9cb97` |
-| `#a3a9bd960a` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `a3a9bd960ad5b9fbbb672145ddef42ed86afe214347f9341b2c511668779e1da` |
-| `#a7c113b92c` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=relativo | `a7c113b92c025f1fe773e10d65cd98c0eeda97e213f33e1a6a3a596e47e42cfd` |
-| `#e7379b4171` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `e7379b4171ad0d3c7244cfe9f75f40ab1e765089d58babac653d7ec41059d15a` |
-| `#e14f242c7d` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=relativo | `e14f242c7dd4ac4f7784724d010cfaefb9ef88a28a57f6c98a04a93a73c1a450` |
-| `#764f18f680` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `764f18f6800eeec3849970faf6b8d5d8950f8b75d4f9eafe20228edf514a500a` |
-| `#6d742321be` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=relativo | `6d742321bebf1e619ba4df0f34aaf4768c87b535c2ee64a6387212f1fc898eb3` |
-| `#67bbe4a49f` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `67bbe4a49ff78de1ebcf4621571865d1b46ce93ffadaef7462c399a898a53c2f` |
-| `#6c1651ce1a` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=relativo | `6c1651ce1a1015e58ed7d8e8864bab9ba5885e3b900866a5cd4581f7da8b2acf` |
-| `#90f14b9508` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `90f14b9508d9cc91bc15cdf52e39bfb9a0cc25bac95976d487fdc5032cf895d6` |
-| `#8218c89fb7` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=relativo | `8218c89fb727ab537d753acf34208bbf16729b7813651568daedaaaff2801db8` |
-| `#62e7d2d091` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `62e7d2d09130e1b3d4ca15827b48ccdfcc9fa1a8599d5ce4950508f649eb5c0e` |
-| `#cd3cb48ca0` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=relativo | `cd3cb48ca0dc8fe51098138b1ff763727e134e69153945da2005ea0365df31ad` |
+| `#3ac77ade3e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `3ac77ade3e53f59d912dc564ac0e0b402ddad22a3720a3b47aef01932bbd35e6` |
+| `#30ff8495ea` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `30ff8495ea2455eb11ec16759aa4515a7bcd6a0c5948d081cdf56aa895066cbe` |
+| `#e0e1a35829` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `e0e1a35829560ffb9ef313abc3e23b56c6d5e4b39cb2502005134cafe72d5e6c` |
+| `#6efb9af355` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `6efb9af3551eab6622f2fc5d044494ecb1c1a416bbf84c479ea2fff8aa9388b8` |
+| `#f7853b2053` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `f7853b205302d4060034793a555c45f83eed836ad94be75b1819c481e83aea33` |
+| `#15e910c6ab` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `15e910c6abb8ce3ec57467b28d780000786bd0d5cfa112e681b6fd33453ee929` |
+| `#c04f7b10f4` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `c04f7b10f479726760c28bffcca0ec8d8cbc3d1be2505fb3547bee3a93a5eb8b` |
+| `#8a660925fe` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `8a660925fed8aedc7afcfea153c0f9cc557ab026026c400a77d6892f72ecb5ac` |
+| `#8dae8442c6` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `8dae8442c6610474dda3b12e49eeea32d3b2e3f5e5333039831431ed1b9fb5bd` |
+| `#01bb3e913b` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `01bb3e913b662581c12076b071901f7a3a6f55e2a2f10d3e8c84c931ce459da4` |
+| `#cca60bab1c` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `cca60bab1c07375ab40ed64326ddb83686e39c7835215dd3d6518bf500576a5c` |
+| `#e3d34351b2` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `e3d34351b2b90441618c634779257b7b5db55426e83c5fa03e3cf95bc6ed10ff` |
+| `#f5de36c4f5` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `f5de36c4f5eb1108f170cd4512d2e1321f49010cc2eac3fda09c4d52b935857e` |
+| `#c31687379a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `c31687379a3102bdea266d001f870554e77881515e625985718f7c42cd053998` |
+| `#b308b418b5` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `b308b418b53645487ca6756d321087a0ec9c96619233908eff3ef3f03e083a22` |
+| `#b65b4e8bca` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `b65b4e8bca6cec215e99662ece70e75854ebf606fb201423d5d787b14d7c6634` |
+| `#4d63ae44bc` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `4d63ae44bcd8da51e0e49e3cca94bc81298493b4733824f5f0242c62828ec390` |
+| `#b46e5d9f93` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `b46e5d9f93c0b77a295c34c52de00e52a5268a0e0aefe73568db44866694e644` |
+| `#577010a97a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `577010a97a6564882685e4d72090c55eeb522bed569ed738b933700acf76d20c` |
+| `#5b1027aee4` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `5b1027aee4b23d3d7911fb6cb74f462158afa437686e86db0a5d0831a16cd7f9` |
+| `#4c9c520f92` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `4c9c520f92902e7f6ab40b13e60b65fd6bbe269467664d051a20ff0c47829c45` |
+| `#743089cf51` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `743089cf51dfcc06bebbc92504d36d821a5cae58eacfbe9a8c3125356c676c5a` |
+| `#80e91fa5f8` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `80e91fa5f8cd0c27bc83c18aeec4bcff5f41afed3c84c4ad08557dc550178fd2` |
+| `#d57dd88fad` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=BRL;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `d57dd88fad4b6aaca1a91b9c5dea13c4c3d83e94adc9e834d4599a876f0b1165` |
+| `#70ac0926a7` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `70ac0926a7a72cba74bd46dcd631338aa77899b99f896961f98e9ef4865c32db` |
+| `#4a85f320a2` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `4a85f320a28d52b2787c33dbf0493d89dc1d5610852e7df69e2f0d870a056f48` |
+| `#ebfe41200d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `ebfe41200dcf34ea0b3ad00fa5ab9a226f740df5fa5b7066e41975e31ea0d5a2` |
+| `#d968c86a80` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `d968c86a806d30a23c4d8758a5bc43e229b538bb117025257ada3a4d2933f38e` |
+| `#9c761301e2` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `9c761301e2d108aa72d90191b92acec13d6b88fdb7ebfba75654d11b992084ee` |
+| `#8a86235d27` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `8a86235d27383fce805ba410985fff5058fc512153aece8f98ddd12e3941bcb0` |
+| `#b3a5787da5` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `b3a5787da5ef0b3a381a86ca780462dee0f3ac3ac5844ec1ab2882f1a7b678c5` |
+| `#7da8e38ea3` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `7da8e38ea39cbfe8071338fa55473a163d5773eb64511380bd59fc3c152c6310` |
+| `#b75edb28bc` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `b75edb28bc3f196b6d35f5359d9a73c731629a086f940947f0fed42c627fb8bd` |
+| `#e65df2c723` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `e65df2c723e510ddb193a180a341af05dc61a6a955ac82f7053b7355d554ecde` |
+| `#2195d2ed5e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `2195d2ed5e1cd76a3b1a96aa6a1b0caf139a050f4d9993da3f7843eecfd8dc74` |
+| `#c0a1099c1e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `c0a1099c1e53f5bcb44036223d2858893be99963fecf95d5866e41e57bf3c561` |
+| `#6d46af4858` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `6d46af4858b6ec36f450d009776fbdb1f4e5acda3ddda00dbd90f29c9e7bf3e7` |
+| `#4a9d89f991` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `4a9d89f9916733cbdf6d8c7a3044c4aa0e23ca022d25335704c9cc344d2b2030` |
+| `#5868e5fdfc` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `5868e5fdfcda275764ace33b5fac49bc8c76ac3cef90dbaab51b873d258074c4` |
+| `#e8f8e9f2a7` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `e8f8e9f2a77ad29b2551ec35425c87f72869fd590e6d75a14fc4f9d3cf53a487` |
+| `#58c57ebc59` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `58c57ebc5934e2127e28f7a6b0f37895f40a1b7cc8f5ad3371573d7ec47d6857` |
+| `#5663a33c91` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `5663a33c917953bbc75723c83ee21986333c9187139146d45172d884773628f6` |
+| `#16d8b44846` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `16d8b4484698f08bef5a2a80e68601a41b333f3da085c27a56f3e1ae34986d90` |
+| `#877807b63f` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `877807b63f5a49e4fddba72292874ef8e7723daa7fbe1be438d90cd620d56329` |
+| `#09b870abfa` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `09b870abfa754989348fb8272cede43a2717a2feb69046857808d68cd498b286` |
+| `#1b522c1843` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `1b522c1843d55e0af4321017bb27b21faf5e7f6ec67a93e396dfd5e5620c40eb` |
+| `#86c0b46a3d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `86c0b46a3dca977896d0e1b409422ec4059bea1d65580e233d15746924083c8f` |
+| `#1157fdd6f2` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CHF;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `1157fdd6f2c90d8687ba489d424d1dc220cfbe52c3543c808881c69a34c84f4b` |
+| `#99ad24cd0a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `99ad24cd0a398386a0086a555b6f38eaed99794f1cfc3072e983cfa3e4039cec` |
+| `#045336496d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `045336496d8a1b04ccd1fa5590e749e5a6cd4c45c87512693791ef3b6473eee0` |
+| `#369bf27a28` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `369bf27a28d80d9bd1f14f95e2eccc7bb8faf0aa52d192602bd50c80756a0a20` |
+| `#957272a58f` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `957272a58f11d5ef4247622102d948908ea958b797dda0c1e648fbd9c8f95d14` |
+| `#b58cebe162` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `b58cebe16293ac25b641d9fc73e0abf8b48583346e4fc12e0cd1450a7eb8ffe8` |
+| `#6796aeb69a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `6796aeb69aee3420ee4139c0e18ec6f4c22b00cda5d57c55c757ba5e3ace120e` |
+| `#0e3e79cbd4` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `0e3e79cbd4348881c6507806d4cfb3a510d09cf602209473a00daf39133c72df` |
+| `#68c08cde8c` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `68c08cde8cfe1e989369fe3a5340239d563263f7253c402428c206ea9b9ab4ec` |
+| `#a9931f8687` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `a9931f8687b3ff65652455f1c4178ee35be727e7de622ed4b2a2ad7a545f4ee1` |
+| `#e806073681` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `e806073681b05cd90467975b066808b2060a5065b4c052dbfcb88aed40a4f037` |
+| `#87f8aa8ce2` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `87f8aa8ce246b955d083c208fe80ec0e98014391161165596aa2b55c84973c80` |
+| `#ee268d4da1` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `ee268d4da1a093daeec57736ebfb364039fb91039ac434d425695f3452bf4c5e` |
+| `#03501a9a41` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `03501a9a4148024791d6bab6c0eed3fe2097cbbd69bd8e0276466ad975b4e978` |
+| `#1ab0ac7ac5` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `1ab0ac7ac59a05c1f31c26d742620e1743f1980ccfb7eacfeee567b79df6328e` |
+| `#13ed089498` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `13ed08949805b0aecf3beee0d7aff2ccb11c9fca95bae981439dd009b0726266` |
+| `#68e3fe19d9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `68e3fe19d96ce47330d4bd1d86878cf21b98146a16f834dc737b897311df5412` |
+| `#acda036e16` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `acda036e16183b8d7a398ba37172c3ffb1fcbf0433500d6e8f9b77b36afb3095` |
+| `#bb980b7ee9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `bb980b7ee9e356a0c5c429931d2727652de920c67cba9485134fe4fb76ee3b39` |
+| `#d29ea69aa0` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `d29ea69aa037a446ff1f974add9d8ec34a7f891a31221806f5ac64aaee1412b5` |
+| `#6d3628e410` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `6d3628e410ca06d8e8870b080f0159cbcdcede56c28257757b211baee8a3f6b0` |
+| `#a2aa276c76` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `a2aa276c76e594ece85f5ff1a88525f533b31fd012988980f2be0647e75d42d2` |
+| `#0beb37fb1a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `0beb37fb1a368622856d7175ba2c3a410e4d4aa1cf7c21bcbb67359c14e81a18` |
+| `#0d02b48f8d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `0d02b48f8db3e44ffa431bc5cb55e98b18c14520b70cc1542fc02b65e85c1e7e` |
+| `#2982e501b7` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=CNY;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `2982e501b7606891b8291c3216ae024b7240cbeffe7f3bc59ddbed317bc8b842` |
+| `#09ca3ed581` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `09ca3ed58169d88ddae606df0ec4445c641b89fb30c6fa3785fbbe1910b3e135` |
+| `#5c063a7917` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `5c063a7917c6f015a06d85fa9860d67c5a0e7be123a609e9876aa892d1f323e5` |
+| `#d6d5c29c7f` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `d6d5c29c7f73e64c8842bb61c97a42cac2708fe13bf3810a423fe9b5f4280222` |
+| `#d57e39d84f` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `d57e39d84fc7794f43d3a6aa1ea8b968a7b148260ba5e6a940189c15caaff479` |
+| `#a9a4a4becb` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `a9a4a4becbdf5821a8bd0dd056510cf1872b8f2481753e801a5e00f5cc7a269b` |
+| `#0cfce990a4` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `0cfce990a447728c4f6b1c66654b9e298670bea8f56ec14fc78b469059e1c3c2` |
+| `#d646e94b38` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `d646e94b389f970298fb4daa921f778651ef9a4d7401023550182d2b52e1af62` |
+| `#b2b6d9503d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `b2b6d9503d193622652948d047314d4fc439e4b5981655507564cccc1ebde637` |
+| `#e7eaa6a1f4` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `e7eaa6a1f41ea64eeb6b3e8a109000ad75216a0499bf9ca7097c7c00a495550e` |
+| `#f245bc4015` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `f245bc4015314d1637568ab92ba6e1e1e8c9749e906e20b0a246426778e47633` |
+| `#27f39b90f0` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `27f39b90f073455127c3385057ccc7c3a42f68b6f9063a0df407e7c848e56d19` |
+| `#979084ceee` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `979084ceee064b1f30f7661c5831fbec418b3bd40a1680a85d6bd3c022e9e939` |
+| `#34c06f4146` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `34c06f4146fa0a45743501b7bf5c189ef821321b01fdaaf8dc0ec3aa7de6c24a` |
+| `#88b86cc8ea` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `88b86cc8ea35ffc272f5bfaabe165f849747bd2057628d524c9d3e5480e7b9ac` |
+| `#8717aa5859` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `8717aa585958bbd104ecd5f863dcc6139ef4ea167b5075ea9d0680eba21d3481` |
+| `#aee0f089e4` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `aee0f089e4fb64718b727c378f5974cce49877413fcafc399469c085e888a80d` |
+| `#6499316f11` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `6499316f11231dbeb25ee9514a651653ffef374698be8f05a6e162f5b2671c8f` |
+| `#2e4f8ca540` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `2e4f8ca54026d5fb7c47ec56f31bd49efaf2244d7a8d7bf46f59e89123cceeed` |
+| `#0eb3548335` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `0eb354833580582fc20235b6b85ddb14b8318e4380a83557ddd6ca861de7dc6b` |
+| `#ca8590e694` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `ca8590e694557be122d69b0751fc5fe53dc9c440f3713b814438a630c3658fe7` |
+| `#34a1bed5eb` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `34a1bed5ebe50b5f61d50f3cd98e193f2efc8f0ada4a8c1f8d6307fb632c2022` |
+| `#d6cd63eda9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `d6cd63eda95ca9f9fce875bc82a9236c4db8b9d97f2ff829692e7fea96897fba` |
+| `#d92544d94c` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `d92544d94cd4ab4ce7ec7f60848c8bd633e0af7ebe8949495cb3bba71873eaab` |
+| `#2c026709d9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=EUR;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `2c026709d9a356764246af9eda0b5832e587a5e91a256ce877f1f50b34be9c33` |
+| `#14e2d6fb29` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `14e2d6fb2986a8806684fe8bc646b089e2a9382cf1d0b59606779b238d71989b` |
+| `#f8d92a2abb` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `f8d92a2abbf75f9b2a9d40d5006f8f340e90a4ec2e91a37dabc889b19004e22e` |
+| `#a933cd677f` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `a933cd677f2ab5d4bdf930504eb0b3e4fd285bd115e2b55515f97c4d792296a1` |
+| `#4aab3b5d54` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `4aab3b5d54f94c64873a94778f7e98074bb3814194f913b112f148d2a6fa6c2e` |
+| `#16072f48ca` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `16072f48ca009b5fdd6ca4a5c050b4565f4a713ed0c20faf8f21551ce334ab6e` |
+| `#782bbc0688` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `782bbc06886d6825010dc8dae45bc6dbaf327a095d8c4b683bc2975727f8c2e8` |
+| `#09ab4544c5` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `09ab4544c5d3b8e1a03e218d8f4d643c4e099aba6533412db6555684c14e32a7` |
+| `#86680b749d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `86680b749d9f6ccd8d537c5ec6954d330d0b3388b20737531b2efc90885cc98f` |
+| `#9d102e3fc2` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `9d102e3fc2bbe04cba6af140f348e59250d5c1a10864ce972166d24208dfc431` |
+| `#4d1d7e6c7e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `4d1d7e6c7ed2e76edb854f3a6a436ee2fa2b4808d667582c3768370957e87511` |
+| `#52a505f68a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `52a505f68a257b907a59e2e7d10b8c2a021202f69e42e77d50fac76a4b78a79f` |
+| `#3209822562` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `320982256203cbfe56abaea56019e80d85d00f9623eb7bebded47705a68401e5` |
+| `#09642c6680` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `09642c66806b27338f58336836e61ac69c00969f1c067d728f5d36fb13a6ae38` |
+| `#5bf939cbdd` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `5bf939cbdd4a5bb6c65c08042f11c8ad91ab54f0ccf8783f1576d759e03dd12c` |
+| `#41bedd655a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `41bedd655aedc13e5a8d9c8cef0dffdc3eabbaab354921a0ee6f59d3e86394cb` |
+| `#b2170084cb` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `b2170084cb392b6c0a496393884741b26fcfd7a944cdfcba46ad7c6c3c8005bd` |
+| `#0b705d8340` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `0b705d83408d23e72f26c16b080860619ad6706a0ff9c9603b20edeb59f06817` |
+| `#3a74c459ea` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `3a74c459eab7bc3b9832d23e4515ae72b28abe2950b649d2106add7726284f5f` |
+| `#49317211b9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `49317211b94a0e56e01b82dd51f2bffe582692b0514ecaef7cbbd846ff44cd90` |
+| `#e612cc5a19` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `e612cc5a19183fe21264146d55c3a3f5db2d38e8c9428fc17089f8577f8edc61` |
+| `#a67e73ab45` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `a67e73ab45229f821054623d0c862390a77d3d78468cd2c078ff3d7bc8dce164` |
+| `#d3f9c24521` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `d3f9c245214cdbe45b9d1052576496ae270d8fa6d65273e6afed26100339e74e` |
+| `#cf915415b7` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `cf915415b709b0d897432eb4688cc9f841fee8039588822909c6bd97439c41c4` |
+| `#5b36a64f37` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=JPY;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `5b36a64f37055a9a0f21dfb3832ef7589ccd095bb0686b2f1eeae6ce928739b7` |
+| `#4a48b34c70` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=126;campo=cobertura | `4a48b34c708e71e24436ea43ed8221e972c4105f1d4b5515404630565db32596` |
+| `#d33ece045a` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=126;campo=ic_inf | `d33ece045add4df24fd9bc76a36af5d6d79c5e480bf2663d987b9df55e95b754` |
+| `#f4cd594006` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=126;campo=ic_sup | `f4cd594006ce1393b2408dfaac0522303f0f655dafbab3df94ab59a5d8b781ca` |
+| `#b9a87da9ac` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=126;campo=n_efectivo | `b9a87da9ac612f55dac8cce680ef546e9876af18ab802a1085d71d7525963228` |
+| `#1f9b3d57b2` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=cobertura | `1f9b3d57b227c040a1df72a31c953d2fc7709ba4aae1a75a2955f7cb22d13903` |
+| `#dae562b815` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=ic_inf | `dae562b81532f30102bf79fb6998da77af20ce43dcd87abf27fe3d0eff731b72` |
+| `#be0d3949d8` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=ic_sup | `be0d3949d8e6b76cba54aa2ee53c5a2b686487ca51f7e45d1b922422be12d8ad` |
+| `#148c107a8e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=n_efectivo | `148c107a8e2c1837272521e58122d6a047f2b0fd10c5e125e784b8e8334a2cde` |
+| `#289aec231d` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=21;campo=cobertura | `289aec231d370982f072c7f1e63849ed460a5ed2e8d16edfd03cec242ca25d33` |
+| `#5f0c2494ed` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=21;campo=ic_inf | `5f0c2494ed1f8f7f06cbde330c38b4457d4f818fa5b8b09fa97fb732a1e821c4` |
+| `#7ed2812600` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=21;campo=ic_sup | `7ed2812600983570e9279ae492cfb5b7d0c17c3a7b5f3e95c11f2f652a0d308a` |
+| `#aab0401470` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=21;campo=n_efectivo | `aab04014704d446b8283f112ed054c65f37b7fdc2d5d7509ff4c64ccd621f10c` |
+| `#14e1e16e95` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=252;campo=cobertura | `14e1e16e95e62b1c431735f3ce35fea725882eea9fc69c4c5d8714bb851cc5ae` |
+| `#50f72eadef` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=252;campo=ic_inf | `50f72eadef9cc19b3e6d48c0e48959183cf5acb4c72ad26bf679a30b49cb14ee` |
+| `#0b529c1705` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=252;campo=ic_sup | `0b529c17052e35b4d322b6c3e72b93b5e01882bf330af4dcc0fd3947b648712f` |
+| `#265e9b0736` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=252;campo=n_efectivo | `265e9b073637dd8df68dff4cf90f12570e1326dc4db10aabd33f8d5881df92aa` |
+| `#16a1c1dfb9` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=5;campo=cobertura | `16a1c1dfb9e2d4308f9320dc0e6e46e18aeb167aae627242293ed7c2453c7e02` |
+| `#678111f4ab` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=5;campo=ic_inf | `678111f4abb4caf0a876c6ad15d03c6039ec0ab7f78fb65e6ba3ebdf36980db8` |
+| `#450f0eb971` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=5;campo=ic_sup | `450f0eb971354602d3ff62bcfa8e0bea1fcc03f5b325e4571c7ed39d8b37033c` |
+| `#9356ea7e7b` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=5;campo=n_efectivo | `9356ea7e7b15d8b53b7169838e56104cdd9dbba51e4bab6c152e6ef71c561f13` |
+| `#946e54ef54` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=63;campo=cobertura | `946e54ef549c6e2b0000eee6b61277088a9289b999411a35f4eae7af147659d4` |
+| `#3a74dbdfc6` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=63;campo=ic_inf | `3a74dbdfc64d087e2aad1891d460bb6425edea8e7610e3bc4a1b3754902682d8` |
+| `#a558c878ea` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=63;campo=ic_sup | `a558c878ea1cdcc7f169d2a7f65946f1045a2716f5238397490ed112a0f28e83` |
+| `#77d5b0fc3e` | dato | respaldo/prueba_multidivisa.json#cobertura;divisa=MXN;motor=bootstrap_est_filtrado;h=63;campo=n_efectivo | `77d5b0fc3ee0ce4466e257efffb5371489e91eb66f5c116c5bdb8c03a9b2138b` |
+| `#521b030f9c` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `521b030f9c33514e1439c60913921ba0bce825b4f44a9eb9ee7f8765c7574d03` |
+| `#9e938cc294` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=BRL;motor=bootstrap_est_filtrado;h=1;campo=relativo | `9e938cc2942ddbe7e7aa515c847b18c3f369331cc1f5209c1b839c20df5622e3` |
+| `#a5362d4604` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `a5362d4604f81eae29f5b5a758ac6b436ce764bc71753eba68386e1505176594` |
+| `#b70a8b7eea` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=CHF;motor=bootstrap_est_filtrado;h=1;campo=relativo | `b70a8b7eea96250a4b538cfc5539109df9e8e28280507219f04a75026675d54e` |
+| `#ec48bac4e6` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `ec48bac4e6a0a37f2fecff3d386b149370f4d8ce9145b1a19640a41baad0c9d6` |
+| `#ebeeb84141` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=CNY;motor=bootstrap_est_filtrado;h=1;campo=relativo | `ebeeb84141ee5c46b532f2e77299eecd42d43ef16fbe6177e2e781cc768b294f` |
+| `#73ef422895` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `73ef4228952e0e69869dc4bab80ab9bd515160025936c613f13a3edea95c4ab8` |
+| `#6ab07ee46f` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=EUR;motor=bootstrap_est_filtrado;h=1;campo=relativo | `6ab07ee46f57d7ff20c23097bbf5ea72d3fbfbb19a002e37d79a35c96f2a13a2` |
+| `#8ef56ad9c9` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `8ef56ad9c94a7f82567a0f1c1942f0b082015509e7bdb8bbaa513f77921429e7` |
+| `#28cfa26af9` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=JPY;motor=bootstrap_est_filtrado;h=1;campo=relativo | `28cfa26af94ffed3d1bf9d6264d7a08dc649dba09fdbdc2cc119ffa2f73c574e` |
+| `#7939df3238` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=p_holm | `7939df323805d433b79aace7dd40470b0b8de37b842c3192e891728afeed6eea` |
+| `#6171ee3dbd` | dato | respaldo/prueba_multidivisa.json#confirmatorias;divisa=MXN;motor=bootstrap_est_filtrado;h=1;campo=relativo | `6171ee3dbdd2998ab62361a8dfc9980c255cc931dadd2db5ee6a461d286338ee` |
