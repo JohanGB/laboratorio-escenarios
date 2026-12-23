@@ -676,3 +676,19 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
 - **M7, parte de texto:** título, aviso con la frase exacta de la regla 3, resultados de M3 y estado de la
   evaluación prospectiva en el README. Las secciones del resultado, la cifra delicada y las garantías no cambian de
   contenido. La captura y el enlace de la web esperan a M6.
+
+## 23-dic-2026 · M5 (caso `pagos_multidivisa`), delegada por el autor
+- **La tercera cifra es la sensibilidad sin filtrar.** El prompt pedía ventanas, motor conjunto y «motor conjunto
+  solo flotación». Los dos últimos son lo mismo: el motor conjunto ya solo usa la muestra común en flotación.
+- **Cuotas: de hoy + 1 mes a hoy + n meses.** «X % hoy y el resto en cuotas» exige que las cuotas no empiecen hoy.
+  Difiere del caso de los dólares, donde la primera de las 12 compras es hoy; el reporte lo dice.
+- **«Cumple» se decide con las tres probabilidades.** Si no coinciden, la tabla dice con cuántas cumple, en vez de
+  escoger una. El orden usa el motor conjunto, el principal de M3.
+- **Primas del contrato a plazo: supuestos redondos.** Solo la del dólar tiene un orden de magnitud con datos del
+  laboratorio (tasa de política menos fed funds). El reporte explica por qué no es comparable con comprar hoy
+  sin contar lo que rinde el dinero.
+- Se añadió la cobertura de la canasta de M3 a `data/respaldo/prueba_multidivisa.json` (campo `canasta`; lo demás no
+  cambió) para citarla con su hash. Por eso cambian los hashes de `reports/evidencia.md`, no sus cifras.
+- **Reproducción sin etiqueta.** La ficha nueva `489787d3dec5` creó su etiqueta, pero este entorno no puede subir
+  etiquetas a GitHub. La prueba acepta ahora el campo `commit` de la ficha si está en la historia y su código
+  coincide. La garantía es la misma; las fichas viejas conservan su etiqueta.

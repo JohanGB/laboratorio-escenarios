@@ -5,7 +5,8 @@
 Proyecto de portafolio que responde, para siete divisas contra el peso colombiano, una pregunta práctica:
 **¿qué rango de resultados es razonable esperar, y qué tan confiable es ese rango?**
 Empezó con la TRM (pesos por dólar) y se amplió a euro, peso mexicano, yen, yuan, franco suizo y real.
-El caso de uso es «compra de dólares»: comprar todo hoy frente a comprar en cuotas.
+Hay dos casos de uso: [compra de dólares](reports/compra_dolares.md) (todo hoy o en cuotas) y
+[pagos en varias divisas](reports/pagos_multidivisa.md) (qué estrategias cumplen un presupuesto y una tolerancia).
 
 > **No es asesoría financiera; los rangos describen incertidumbre estadística, no promesas.**
 > No son recomendaciones. Las cifras de meta, número de compras y margen del caso
@@ -74,7 +75,7 @@ el resultado (`pronosticos/`), y no habrá prueba formal hasta reunir 40 sellos 
   fuera de muestra la respalda o «sin respaldo fuera de muestra».
 - **Auditoría independiente** de la prueba final (`docs/auditoria_independiente.md`): sus
   hallazgos se corrigieron o quedaron cubiertos por pruebas (`tests/test_auditoria_h1.py`).
-- 515 pruebas automáticas (`pytest`), incluidas pruebas de fuga de información; la integración
+- 531 pruebas automáticas (`pytest`), incluidas pruebas de fuga de información; la integración
   continua de GitHub corre todas salvo las dos marcadas como lentas.
 
 ## Ejecutarlo (Windows, PowerShell)
@@ -84,6 +85,7 @@ pip install -e ".[dev]"
 pytest -q
 $env:PYTHONPATH = "src"
 python -m laboratorio.motor compra_dolares --trayectorias 10000 --semilla 20240501
+python -m laboratorio.motor pagos_multidivisa
 ```
 
 **Reproducir la prueba final.** La verificación de hashes (`python -m laboratorio.backtest final

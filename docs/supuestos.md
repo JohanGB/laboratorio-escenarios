@@ -21,6 +21,12 @@ editables; el resto salen de los datos o del protocolo.
 - No se incluyen comisiones, impuestos, diferencia compra-venta ni el costo de oportunidad del dinero.
 - La deriva de la TRM que supone cada método es el supuesto que más mueve la probabilidad de superar el presupuesto (25,5 %, 31,5 % o 45,4 %).
 
+## Caso «pagos en varias divisas» (M5)
+- 4.000 EUR, 20.000 CNY y 3.000 USD a 6 meses, margen del 5 % y tolerancia del 10 %: **valores ilustrativos**.
+- Primas del contrato a plazo (USD 8,5 %; EUR y CNY 10 % efectivo anual): **ilustrativas y redondas**, no son cotizaciones.
+- Cuotas mensuales iguales desde dentro de un mes hasta el día del pago. Sin comisiones, impuestos, diferencial ni
+  rendimiento del dinero.
+
 ## Divisas (M1, Vektor FX)
 - **Fuente**: FRED, tasas H.10 de la Reserva Federal (mediodía en Nueva York): `DEXUSEU` (USD por EUR), `DEXMXUS`, `DEXJPUS`, `DEXCHUS` (yuan en tierra, no CNH), `DEXSZUS` y `DEXBZUS` (X por USD, se invierten). Descargadas el 17-nov-2026; URL y SHA-256 en `data/raw/MANIFEST.csv`.
 - **Cruce**: X/COP = TRM × (USD por X). Sin interpolar ni arrastrar: unión interna por fecha.

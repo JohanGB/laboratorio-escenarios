@@ -8,10 +8,14 @@ reproducirse en cuanto cambia cualquier archivo de código, y `reproducir` lo di
 **La reproducción exacta de una ficha se hace en una copia limpia del commit cuyo código tiene
 el `hash_codigo` de la ficha.** Ese commit lleva la etiqueta `corrida-<id>`. El campo `commit`
 de la ficha es informativo y puede no ser ese commit (ver 6506dbba3261).
+Desde el 23-dic-2026, si una ficha nueva no tiene etiqueta en GitHub, su campo `commit` hace ese papel: la ficha
+solo se escribe con el árbol limpio, y la prueba exige que ese commit esté en la historia de `main` y tenga su
+`hash_codigo`.
 
 | Ficha | Campo `commit` | Commit de reproducción (etiqueta) | `hash_codigo` | Resultado verificado | Nota |
 |---|---|---|---|---|---|
 | `6506dbba3261` (vigente) | `037f784` | `d4c6f25` (`corrida-6506dbba3261`) | `6aed58e0b63462e1…` | COINCIDE (17-nov-2026) | Hallazgo H5 de `docs/auditoria_independiente.md`: la corrida se hizo con cambios sin commit, un minuto antes de `d4c6f25`. En `037f784` (su campo `commit`) da NO REPRODUCIBLE (datos y código). |
+| `489787d3dec5` (vigente, `pagos_multidivisa`) | `a281471` | `a281471` (su campo `commit`; etiqueta sin subir) | `dbfcaa93294dede8…` | COINCIDE (23-dic-2026) | Caso de M5. |
 | `200b84c2c1a1` (histórica) | `a05380b` | `a05380b` (`corrida-200b84c2c1a1`) | `eb779fe22e24b162…` | COINCIDE (17-nov-2026) | No reproduce en `main` desde el 16-nov: F5b (`d4c6f25`) cambió `data/respaldo/prueba_final.json` (`de961f69…` → `eabb756d…`) y el motor (`montecarlo.py`, `compra_dolares.py`, `respaldo.py`). Reproducción solo por etiqueta. |
 | `d6f052613b7a` (histórica) | nulo | ninguno | `8ac96d6514444c1f…` | no reproducible | Creada el 15-nov-2026 a las 02:43 UTC, antes del primer commit (`f51d1a8`); ningún commit del historial tiene su `hash_codigo` (comprobado el 17-nov-2026). Sin etiqueta. |
 
@@ -40,7 +44,7 @@ etiqueta `corrida-200b84c2c1a1` (debe dar `7fece992…`).
 ## Pruebas
 
 - `tests/test_reproduccion.py::test_cada_ficha_tiene_etiqueta_y_su_commit_tiene_su_codigo`:
-  cada ficha de `runs/*/ficha.json` tiene su etiqueta y el `hash_codigo` del árbol de ese commit
+  cada ficha de `runs/*/ficha.json` tiene su etiqueta (o su campo `commit` en la historia) y el `hash_codigo` del árbol de ese commit
   (leído con `git ls-tree` y `git cat-file`, sin checkout) es el de la ficha. La única excepción
   admitida es `d6f052613b7a` (commit nulo, anterior al primer commit). Corre en la CI.
 - `tests/test_reproduccion.py::test_no_regresion_de_la_ficha_vigente_en_main` (corre en la CI):

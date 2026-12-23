@@ -1,0 +1,47 @@
+{
+  "caso": "pagos_multidivisa",
+  "commit": "a28147100ea54ce8ada0e2d8eea4bbf6aa7ebbcc",
+  "creada_en": "2026-12-23T13:55:32+00:00",
+  "datos": {
+    "processed/divisas.csv": "ee33ad13dbe1055f707b6fa05bde40f5f4e9da5c2b6a7c750a3ec05842ce74ff",
+    "raw/brl_fred_dexbzus_20261117.csv": "8a02e7d8f1c468e0cbd7b28b6050aaf3c82137c8b48ddfec266cd79e096744c7",
+    "raw/chf_fred_dexszus_20261117.csv": "922081ee3b0235be899b37b7ac38a1202e359febdb433b034659465fa8051b87",
+    "raw/cny_fred_dexchus_20261117.csv": "44b90301458c1ed7db41d4b6e3c755a69927a7f121123b9c6baf8d916d953127",
+    "raw/eur_fred_dexuseu_20261117.csv": "cabc808213f550bb92e70ce8742fe476127f0eae52c5063c4ca3b6419d87301b",
+    "raw/jpy_fred_dexjpus_20261117.csv": "9f3224276655f420fb4086bc5d07b0eb85e418ed71a3a8def31a846029aac9c8",
+    "raw/mxn_fred_dexmxus_20261117.csv": "e484c8d728f48a96f1627b144f1f820b3be203fdc2c6264085de0e7c947c92a4",
+    "raw/trm_superfinanciera_20261114.csv": "09a5712b75fa9dfd6f660af487357980817c317d902e1c17007337cb25d59730",
+    "respaldo/prueba_multidivisa.json": "288ebbb2aa543beaaa5fd1ef7739932f3f4d718e947301bab2c4e8ea7ab1ca71"
+  },
+  "entorno": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "plataforma": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "hash_codigo": "dbfcaa93294dede82ed75346d939679be1a6c8f592f703978fdde16d33d2d4ef",
+  "hash_datos": "702649847be244ab38ac178e085a2cca1586b77cede3b332b0932db27faf7142",
+  "hash_entrada": "489787d3dec591fbca18a2c7ca70226bcc63e48933f62f8b9cf95b7ffcd4558c",
+  "hash_ficha": "dcb1e5bea7963e51f2921402fec920cbd12e4946e1c6cb629444698633f5ec82",
+  "hash_resultado": "0ac1743c9a45c8e8fc1d8ff1ad2dd51b2fec768bce0f99b312ddf284f1580374",
+  "hash_supuestos": "7b97d15ca1fe51c2005eea5e74950d578f207132d7d69b46bef3599238480944",
+  "parametros": {
+    "desde": "2005-07-23",
+    "hasta": "2026-11-14",
+    "motor": "bootstrap_est_filtrado",
+    "sensibilidad": "bootstrap_est",
+    "trayectorias": 10000
+  },
+  "pins_supuestos": {
+    "pagos.meses": 1,
+    "pagos.monto.cny": 1,
+    "pagos.monto.eur": 1,
+    "pagos.monto.usd": 1,
+    "pagos.presupuesto_margen_pct": 1,
+    "pagos.prima_forward.cny": 1,
+    "pagos.prima_forward.eur": 1,
+    "pagos.prima_forward.usd": 1,
+    "pagos.tolerancia_pct": 1
+  },
+  "semilla": 20240501
+}
