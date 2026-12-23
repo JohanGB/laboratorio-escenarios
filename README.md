@@ -2,6 +2,10 @@
 
 **Español** · [English](README.en.md) · [Portafolio](https://johangb.github.io)
 
+**[Abrir la página](https://johangb.github.io/demo/vektor-fx.html)**: el rango de cada divisa, la comparación de estrategias y el semáforo de evidencia.
+
+[![Página de Vektor FX: rango del euro a 21 días hábiles](web/captura.png)](https://johangb.github.io/demo/vektor-fx.html)
+
 Proyecto de portafolio que responde, para siete divisas contra el peso colombiano, una pregunta práctica:
 **¿qué rango de resultados es razonable esperar, y qué tan confiable es ese rango?**
 Empezó con la TRM (pesos por dólar) y se amplió a euro, peso mexicano, yen, yuan, franco suizo y real.
@@ -75,7 +79,7 @@ el resultado (`pronosticos/`), y no habrá prueba formal hasta reunir 40 sellos 
   fuera de muestra la respalda o «sin respaldo fuera de muestra».
 - **Auditoría independiente** de la prueba final (`docs/auditoria_independiente.md`): sus
   hallazgos se corrigieron o quedaron cubiertos por pruebas (`tests/test_auditoria_h1.py`).
-- 531 pruebas automáticas (`pytest`), incluidas pruebas de fuga de información; la integración
+- 539 pruebas automáticas (`pytest`), incluidas pruebas de fuga de información; la integración
   continua de GitHub corre todas salvo las dos marcadas como lentas.
 
 ## Ejecutarlo (Windows, PowerShell)
@@ -86,6 +90,7 @@ pytest -q
 $env:PYTHONPATH = "src"
 python -m laboratorio.motor compra_dolares --trayectorias 10000 --semilla 20240501
 python -m laboratorio.motor pagos_multidivisa
+python -m laboratorio.web          # regenera web/index.html y web/datos.json
 ```
 
 **Reproducir la prueba final.** La verificación de hashes (`python -m laboratorio.backtest final
@@ -112,6 +117,7 @@ tamaño; ver `docs/decisiones.md` para verificar sus SHA-256.
 data/raw/            datos originales, inmutables
 data/processed/      se regenera desde raw
 data/respaldo/       resumen de las dos pruebas prerregistradas, con hash
+web/                 página estática (un solo archivo) y sus datos: cuantiles y resúmenes
 pronosticos/         pronósticos sellados cada semana, antes de conocer el resultado
 docs/                prerregistro, decisiones, supuestos, uso de IA, estado
 docs/prompts/        instrucciones de trabajo dadas a la IA, por versión

@@ -692,3 +692,19 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
 - **Reproducción sin etiqueta.** La ficha nueva `489787d3dec5` creó su etiqueta, pero este entorno no puede subir
   etiquetas a GitHub. La prueba acepta ahora el campo `commit` de la ficha si está en la historia y su código
   coincide. La garantía es la misma; las fichas viejas conservan su etiqueta.
+
+## 23-dic-2026 · M6 (página web) y M7 (cierre), delegadas por el autor
+- **La mediana solo aparece en las casillas respaldadas.** M6 pedía «abanico con la mediana» y M4, ningún central
+  sin respaldo. Manda M4, la lectura más conservadora: `web/datos.json` ni siquiera trae la mediana de las demás.
+- **El abanico sale del último sello**, no de una simulación nueva: la página muestra lo que quedó guardado antes de
+  conocer el resultado. Solo hay cinco plazos calculados; el borde entre ellos es una guía y la página lo dice.
+- **El color del abanico es el estado de la evidencia** (azul o ámbar), siempre con símbolo y palabra.
+- **Probabilidades sin decimales** en la web: los tres métodos difieren en varios puntos y una décima sugeriría una
+  precisión que no hay. El reporte conserva los decimales.
+- **La cuadrícula de 1.001 cuantiles del costo en cuotas** basta para recalcular cualquier presupuesto, porque toda
+  mezcla es lineal en ese costo. Difiere de la ficha en menos de 0,1 puntos (hay prueba).
+- **Publicación en el portafolio** (`johangb.github.io/demo/vektor-fx.html`) y no en el GitHub Pages de este
+  repositorio: activarlo exige un ajuste que este entorno no puede cambiar. La copia trae sus datos y, si en `main` hay un
+  `web/datos.json` más nuevo, lo lee. `.github/workflows/web.yml` lo regenera después de cada sello.
+- **Historia de precios:** viene de los datos al día, que no están en git. Si faltan, se conserva la publicada.
+- **M7:** captura y enlace en el README. Renombrar el repositorio a `vektor-fx` sigue siendo decisión del autor.

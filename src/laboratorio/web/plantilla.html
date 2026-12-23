@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vektor FX: qué rango es razonable esperar</title>
+<meta name="description" content="Rangos de siete divisas frente al peso colombiano, con la evidencia que respalda cada uno. No es asesoría financiera.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 16 L29 5 V27 Z' fill='%231f5fbf'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"IBM Plex Sans";font-weight:400 600;font-display:swap;src:url(data:font/woff2;base64,/*FUENTE*/) format("woff2")}
+:root{color-scheme:light dark;
+  --fondo:#f6f8fb;--hoja:#fff;--tinta:#131c2e;--suave:#4d5a70;--regla:#d8dfe9;--rejilla:#e9edf3;
+  --azul:#1f5fbf;--ambar:#a85f00;--gris:#667085;--azul-r:#1f5fbf;--ambar-r:#d98a1c;--gris-r:#98a2b3;--tono:31,95,191}
+@media (prefers-color-scheme:dark){:root{
+  --fondo:#0e141f;--hoja:#161e2c;--tinta:#e9eef7;--suave:#a5b1c6;--regla:#2c384c;--rejilla:#222c3d;
+  --azul:#8ab8ff;--ambar:#f0b35a;--gris:#a5b1c6;--azul-r:#5a96ec;--ambar-r:#cf8a2a;--gris-r:#7d889b;--tono:106,163,240}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.c{max-width:1040px;margin:0 auto;padding:0 16px}
+header.c{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;padding-top:16px}
+.marca{font-weight:600;font-size:18px;margin-right:auto}
+.volver{font-size:15px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-color:var(--gris-r)}
+.aviso{flex-basis:100%;margin:0;color:var(--suave);font-size:14px;line-height:1.45}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-radius:4px}
+[role=tablist]{display:flex;gap:4px 22px;flex-wrap:wrap;border-bottom:1px solid var(--regla);margin:14px 0 0}
+[role=tab]{font:inherit;font-size:16px;background:none;border:0;border-bottom:3px solid transparent;padding:8px 0;color:var(--suave);cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--tinta);font-weight:600;border-color:var(--tinta)}
+main{padding:22px 0 56px}
+h1,h2{font-weight:500;line-height:1.3;letter-spacing:-.012em;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(23px,4.3vw,37px);max-width:26em}
+h2{font-size:clamp(21px,3vw,28px);max-width:30em}
+h1 b,h2 b{font-weight:600;white-space:nowrap}
+p{max-width:68ch;margin:0 0 12px}.nota{color:var(--suave);font-size:15px}
+select{font:inherit;font-weight:600;color:var(--azul);background:var(--hoja);border:1px solid var(--regla);border-bottom:2px solid var(--azul);border-radius:6px 6px 3px 3px;padding:1px 6px;max-width:100%;cursor:pointer;field-sizing:content}
+.sello{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;max-width:72ch}
+.junto,output{white-space:nowrap}
+.ic{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid currentColor;vertical-align:-2px;flex:none}
+.ic.respaldado{background:currentColor}.ic.descriptivo{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.sello .ic{width:18px;height:18px;margin-top:3px}
+.respaldado{color:var(--azul)}.descriptivo{color:var(--ambar)}.sin_respaldo{color:var(--gris)}
+.sello p{margin:0;font-size:15.5px}
+.hoja{background:var(--hoja);border:1px solid var(--regla);border-radius:8px;padding:12px;position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:400 13px "IBM Plex Sans",system-ui,sans-serif;fill:var(--suave)}svg .f{fill:var(--tinta);font-weight:600}
+.clave{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;color:var(--suave);margin:8px 2px 0;padding:0;list-style:none}
+.clave i:not(.ic){display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.globo{position:absolute;pointer-events:none;background:var(--tinta);color:var(--fondo);font-size:14px;line-height:1.4;padding:6px 10px;border-radius:6px;white-space:nowrap;z-index:3;top:10px}
+details{margin-top:14px}summary{cursor:pointer;font-size:15.5px}
+.tabla{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--regla);text-align:right;vertical-align:top}
+th{font-weight:600;color:var(--suave);font-size:14px;line-height:1.3}
+th:first-child,td:first-child{text-align:left}tbody th{color:var(--tinta);font-size:15px;font-weight:500}
+.mandos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 32px;margin:16px 0}
+.mandos label{display:block;font-size:15px;color:var(--suave)}.mandos output{color:var(--tinta);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--azul);height:28px;margin:0}
+.ver{display:block;font-size:14px;color:var(--suave);font-weight:400}.ver b{color:var(--tinta);font-weight:600}
+.solo-ancho{display:none}
+.grupo{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.grupo button{font:inherit;font-size:15px;color:var(--tinta);background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:7px 12px;cursor:pointer}
+.grupo button[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.calor{table-layout:fixed;max-width:660px;border-collapse:separate;border-spacing:2px}
+.calor td,.calor th{border:0;text-align:center;padding:11px 0;font-size:14px;border-radius:3px}.calor th{color:var(--suave)}
+.semaforo td{text-align:center}.semaforo .t{display:none}
+.semaforo thead th:not(:first-child){text-align:center}
+.lista{list-style:none;padding:0;margin:10px 0 0;max-width:72ch}.lista li{padding:9px 0;border-top:1px solid var(--regla)}
+.lista span{display:block;color:var(--suave);font-size:15px}
+h3{font-size:19px;font-weight:600;margin:30px 0 6px}
+@media (max-width:599px){[role=tablist]{display:grid;grid-template-columns:auto 1fr;gap:0 24px}[role=tab]{justify-self:start;text-align:left}}
+@media (min-width:760px){.solo-ancho{display:table-cell}.hoja{padding:20px}.semaforo .t{display:block;font-size:13px;color:var(--suave);margin-top:3px}main{padding-top:30px}}
+</style>
+</head>
+<body>
+<header class="c">
+  <span class="marca">Vektor FX</span>
+  <a class="volver" href="https://johangb.github.io/proyectos/vektor-fx.html">Sobre el proyecto</a>
+  <p class="aviso" id="aviso"></p>
+</header>
+<div class="c">
+  <div role="tablist" aria-label="Vistas">
+    <button role="tab" id="t-rango" aria-controls="rango">El rango</button>
+    <button role="tab" id="t-comparar" aria-controls="comparar">Estrategias</button>
+    <button role="tab" id="t-juntas" aria-controls="juntas">Cómo se mueven juntas</button>
+    <button role="tab" id="t-confianza" aria-controls="confianza">Qué tan confiable es</button>
+  </div>
+  <main>
+  <section role="tabpanel" id="rango" aria-labelledby="t-rango">
+    <h1>Dentro de <span class="junto"><select id="h" aria-label="Plazo"></select>,</span> <select id="d" aria-label="Divisa"></select> costaría entre <b id="lo"></b> y <b id="hi"></b> en 95 de cada 100 escenarios.</h1>
+    <div class="sello" aria-live="polite"><span id="e-s" aria-hidden="true"></span><p id="e-t"></p></div>
+    <div class="hoja" id="g-rango"></div>
+    <p class="nota" id="pie-rango" style="margin-top:12px"></p>
+    <details><summary>Ver los números de todos los plazos</summary><div class="tabla" id="t-num"></div></details>
+  </section>
+
+  <section role="tabpanel" id="comparar" aria-labelledby="t-comparar" hidden>
+    <h2 id="p-titulo"></h2>
+    <p class="nota" id="p-que"></p>
+    <div class="mandos">
+      <label>Tu presupuesto: <output id="o-b"></output><input type="range" id="b" min="0" max="20" step="0.5"></label>
+      <label>Probabilidad máxima que aceptas de pasarte: <output id="o-t"></output><input type="range" id="t" min="1" max="50" step="1"></label>
+    </div>
+    <div class="hoja" id="g-pagos"></div>
+    <p class="nota" style="margin-top:10px">Forma de los costos según el <select id="m" aria-label="Método"></select></p>
+    <div class="tabla" id="t-pagos"></div>
+    <p class="nota" id="p-pie" style="margin-top:14px"></p>
+  </section>
+
+  <section role="tabpanel" id="juntas" aria-labelledby="t-juntas" hidden>
+    <h2 id="j-titulo"></h2>
+    <div class="grupo" id="j-per" role="group" aria-label="Periodo"></div>
+    <div class="hoja"><div id="g-calor"></div></div>
+    <p class="nota" style="margin-top:12px">Correlación entre los cambios diarios de cada divisa en pesos: 1 es moverse igual y 0 es no tener relación. Todas comparten el peso colombiano, y por eso ninguna queda cerca de 0: si el peso se debilita, suben todas. <span id="j-n"></span></p>
+  </section>
+
+  <section role="tabpanel" id="confianza" aria-labelledby="t-confianza" hidden>
+    <h2 id="c-titulo"></h2>
+    <p>Cada casilla sale de dos pruebas cuyas reglas se escribieron antes de abrir los datos y que se corrieron una sola vez. Donde ninguna hipótesis pasó, esta página muestra el rango y no un valor central.</p>
+    <div class="hoja tabla" id="t-sem" style="margin-top:0"></div>
+    <ul class="clave" id="c-clave"></ul>
+    <p class="nota" style="margin-top:14px">«Respaldado» quiere decir que el error promedio del modelo fue algo menor que el de una línea base simple. No dice nada de los días extremos ni de que sirva para ganar dinero.</p>
+    <h3>Pronósticos escritos antes de saber el resultado</h3>
+    <p>Cada semana se guarda un pronóstico y nunca se edita. Con 40 semanas que hayan cumplido los 63 días se hará la primera prueba formal; antes de eso no hay veredicto. <a id="c-sello">Ver el último</a>.</p>
+    <h3>Todo lo publicado</h3>
+    <ul class="lista" id="c-enl"></ul>
+  </section>
+  </main>
+</div>
+<script type="application/json" id="datos">/*DATOS*/</script>
+<script>
+"use strict";
+let D = JSON.parse(document.getElementById("datos").textContent);
+const $ = i => document.getElementById(i);
+const PLAZO = {1:"1 día hábil",5:"5 días hábiles",21:"21 días hábiles",63:"63 días hábiles",252:"252 días hábiles"};
+const EST = {respaldado:["Respaldado","--azul-r"],descriptivo:["Descriptivo","--ambar-r"],sin_respaldo:["Sin respaldo","--gris-r"]};
+const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const n = (x,d=0) => new Intl.NumberFormat("es-CO",{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:"always"}).format(x);
+const dec = x => x<100?2:x<1000?1:0;
+const cop = (x,ref=x) => "$"+n(x,dec(ref));
+const mill = x => "$"+n(x/1e6,1)+" millones";
+const pct = x => n(x,1)+" %";
+const fecha = s => {const [a,m,d]=s.split("-");return `${+d} ${MES[m-1]} ${a}`};
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ico = e => `<i class="ic ${e}" aria-hidden="true"></i>`;
+/* sin decimales: el error entre métodos es mucho mayor que una décima */
+const prob = p => p>0&&p<1?"< 1 %":p<100&&p>99?"> 99 %":n(p)+" %";
+const estado = {d:"EUR",h:"21",b:null,t:null,m:"motor",p:0};
+const ancho = e => Math.max(280,Math.round(e.clientWidth-parseFloat(getComputedStyle(e).paddingLeft)*2));
+function marcas(a,b,k){const s=(b-a)/k,p=10**Math.floor(Math.log10(s)),q=[1,2,2.5,5,10].find(x=>x*p>=s)*p,o=[];for(let v=Math.ceil(a/q)*q;v<=b+1e-9;v+=q)o.push(v);return o}
+
+/* --- El rango --- */
+function habiles(a,b){let x=new Date(a+"T12:00Z"),f=new Date(b+"T12:00Z"),k=0;while(x<f){x.setUTCDate(x.getUTCDate()+1);const w=x.getUTCDay();if(w>1)k++}return k}
+function rango(){
+  const R=D.rango[estado.d],h=+estado.h,q=R.horizontes[h],E=D.evidencia[estado.d][h],[t,col]=EST[E.estado];
+  $("lo").textContent=cop(q.p2_5,R.nivel);$("hi").textContent=cop(q.p97_5,R.nivel);
+  $("e-s").className="ic "+E.estado;
+  let m=`<strong class="${E.estado}">${t}:</strong> `;
+  if(E.estado==="respaldado")m+=`a este plazo el modelo pasó su prueba, así que también hay valor central: <strong>${cop(q.mediana,R.nivel)}</strong>. Lo aprobado es su error promedio, no los días extremos.`;
+  else{m+=E.motivo.includes("no aprobada")?"se probó un pronóstico y no superó a una línea base simple. ":"a este plazo no hay una hipótesis aprobada. ";
+    m+="Por eso solo se muestra el rango.";
+    if(E.cobertura!=null&&q.modelo==="bootstrap_est_filtrado")m+=` Entre 2020 y 2026, el rango del 95 % contuvo el valor real el ${pct(E.cobertura*100)} de las veces${E.ventanas<30?`, pero con solo ${E.ventanas} periodos independientes eso prueba poco`:""}.`}
+  $("e-t").innerHTML=m.replace(/ %/g,"\u00a0%");
+  const caja=$("g-rango"),W=ancho(caja),H=W<560?270:380,mi={l:W<560?52:64,r:14,t:16,b:30};
+  const atras=Math.min(D.historia[estado.d].length,Math.max(12,Math.round(h*1.6)));
+  const his=D.historia[estado.d].slice(-atras).map(([f,v])=>[-habiles(f,R.origen),v,f]);
+  if(his[his.length-1][0]<0)his.push([0,R.nivel,R.origen]);
+  const pts=[[0,null],...Object.keys(R.horizontes).map(Number).filter(x=>x<=h).map(x=>[x,R.horizontes[x]])];
+  const x0=his[0][0],lo=Math.min(...his.map(p=>p[1]),...pts.slice(1).map(p=>p[1].p2_5)),hi=Math.max(...his.map(p=>p[1]),...pts.slice(1).map(p=>p[1].p97_5));
+  const a=lo-(hi-lo)*.06,b=hi+(hi-lo)*.06;
+  const X=v=>mi.l+(v-x0)/(h-x0)*(W-mi.l-mi.r),Y=v=>mi.t+(b-v)/(b-a)*(H-mi.t-mi.b);
+  /* entre plazos sellados el borde crece como la raíz del tiempo: es una guía visual, no un pronóstico */
+  const borde=k=>{const o=[];for(let i=1;i<pts.length;i++){const [p,A]=pts[i-1],[r,B]=pts[i],u=Math.log(A?A[k]:R.nivel),w=Math.log(B[k]);
+    for(let j=i===1?0:1;j<=12;j++){const z=p+(r-p)*j/12,g=(Math.sqrt(z)-Math.sqrt(p))/(Math.sqrt(r)-Math.sqrt(p));o.push([X(z),Y(Math.exp(u+(w-u)*g))])}}return o};
+  const area=(k1,k2)=>"M"+[...borde(k2),...borde(k1).reverse()].map(p=>p.map(z=>z.toFixed(1)).join(" ")).join("L")+"Z";
+  let g="";
+  for(const v of marcas(a,b,W<560?4:5))g+=`<line x1="${mi.l}" x2="${W-mi.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rejilla)"/><text x="${mi.l-8}" y="${Y(v)+4}" text-anchor="end">${n(v,(b-a)<8?1:0)}</text>`;
+  g+=`<path d="${area("p2_5","p97_5")}" fill="var(${col})" opacity=".24"/><path d="${area("p25","p75")}" fill="var(${col})" opacity=".5"/>`;
+  g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${mi.t}" y2="${H-mi.b}" stroke="var(--gris-r)" stroke-dasharray="2 4"/>`;
+  g+=`<path d="M${his.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("L")}" fill="none" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(0)}" cy="${Y(R.nivel)}" r="4.5" fill="var(--tinta)" stroke="var(--hoja)" stroke-width="2"/>`;
+  for(const [x,p] of pts.slice(1))for(const k of ["p2_5","p97_5"])g+=`<circle cx="${X(x)}" cy="${Y(p[k])}" r="3.5" fill="var(${col})" stroke="var(--hoja)" stroke-width="1.5"/>`;
+  if(q.mediana!=null)g+=`<path d="M${borde("mediana").map(p=>p.join(" ")).join("L")}" fill="none" stroke="var(--azul)" stroke-width="2"/><circle cx="${X(h)}" cy="${Y(q.mediana)}" r="4.5" fill="var(--azul)" stroke="var(--hoja)" stroke-width="2"/>`;
+  g+=`<text x="${mi.l}" y="${H-8}">${fecha(his[0][2])}</text><text class="f" x="${X(0)+(X(h)-X(0)<90?6:0)}" y="${H-8}" text-anchor="${X(h)-X(0)<90?"end":"middle"}">${fecha(R.origen).slice(0,-5)}</text><text x="${W-mi.r}" y="${H-8}" text-anchor="end">+${h} ${h===1?"día":"días"}</text>`;
+  g+=`<line id="cur" y1="${mi.t}" y2="${H-mi.b}" stroke="var(--tinta)" visibility="hidden"/><rect id="cap" x="${mi.l}" y="0" width="${W-mi.l-mi.r}" height="${H}" fill="transparent"/>`;
+  caja.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(R.nombre)} en pesos: historia reciente y rango hasta ${PLAZO[h]}. Los números están en la tabla de abajo.">${g}</svg><div class="globo" hidden></div><ul class="clave"><li><i style="background:var(${col});opacity:.35"></i>95 de cada 100 escenarios</li><li><i style="background:var(${col});opacity:.7"></i>50 de cada 100</li>${q.mediana!=null?'<li><i style="background:var(--azul);height:3px;vertical-align:4px"></i>Valor central</li>':""}</ul>`;
+  const glo=caja.querySelector(".globo"),cur=caja.querySelector("#cur"),cap=caja.querySelector("#cap"),sv=caja.querySelector("svg");
+  cap.onpointermove=ev=>{const k=W/sv.getBoundingClientRect().width,px=(ev.clientX-sv.getBoundingClientRect().left)*k,v=x0+(px-mi.l)/(W-mi.l-mi.r)*(h-x0);let x,tx;
+    if(v<=0.02*h){const p=his.reduce((A,B)=>Math.abs(B[0]-v)<Math.abs(A[0]-v)?B:A);x=p[0];tx=`${fecha(p[2])}: <b>${cop(p[1],R.nivel)}</b>`}
+    else{const p=pts.slice(1).reduce((A,B)=>Math.abs(B[0]-v)<Math.abs(A[0]-v)?B:A);x=p[0];tx=`En ${PLAZO[x]}<br>95 %: ${cop(p[1].p2_5,R.nivel)} a ${cop(p[1].p97_5,R.nivel)}<br>50 %: ${cop(p[1].p25,R.nivel)} a ${cop(p[1].p75,R.nivel)}`}
+    cur.setAttribute("x1",X(x));cur.setAttribute("x2",X(x));cur.setAttribute("visibility","visible");glo.hidden=false;glo.innerHTML=tx;
+    const L=X(x)/k;glo.style.left=Math.max(6,L>caja.clientWidth/2?L-glo.offsetWidth-2:L+26)+"px"};
+  cap.onpointerleave=()=>{glo.hidden=true;cur.setAttribute("visibility","hidden")};
+  $("pie-rango").innerHTML=`Último valor: ${cop(R.nivel)} el ${fecha(R.origen)}. Es el <a href="${esc(D.enlace_sello)}">pronóstico guardado el ${fecha(D.sello)}</a>, antes de conocer el resultado. Los puntos son los plazos calculados; el borde entre ellos es solo una guía.`;
+  $("t-num").innerHTML=`<table><thead><tr><th>Plazo</th><th>95 de cada 100</th><th>50 de cada 100</th><th>Valor central</th><th>Evidencia</th></tr></thead><tbody>${Object.entries(R.horizontes).map(([k,p])=>{const x=D.evidencia[estado.d][k].estado;return `<tr><th scope="row">${PLAZO[k]}</th><td>${cop(p.p2_5,R.nivel)} a ${cop(p.p97_5,R.nivel)}</td><td>${cop(p.p25,R.nivel)} a ${cop(p.p75,R.nivel)}</td><td>${p.mediana!=null?cop(p.mediana,R.nivel):"no se muestra"}</td><td>${ico(x)} ${EST[x][0]}</td></tr>`}).join("")}</tbody></table>`;
+}
+
+/* --- Comparar estrategias: costo(X) = X·hoy + (1−X)·cuotas --- */
+const costoQ=(m,x,i)=>x*D.pagos.costo_hoy+(1-x)*D.pagos.cuotas[m][i]*1e3;
+function supera(m,x,B){const q=D.pagos.cuotas[m],N=q.length-1,u=(B-x*D.pagos.costo_hoy)/(1-x)/1e3;
+  if(u<q[0])return 100;if(u>=q[N])return 0;let a=0,b=N;while(b-a>1){const c=(a+b)>>1;q[c]<=u?a=c:b=c}
+  return 100*(1-(a+(q[b]>q[a]?(u-q[a])/(q[b]-q[a]):0))/N)}
+const nomX=x=>x?`${x} % hoy, resto en cuotas`:"Todo en cuotas";
+function comparar(){
+  const P=D.pagos,B=P.costo_hoy*(1+estado.b/100),T=estado.t,met=Object.keys(P.metodos);
+  $("o-b").textContent=`${mill(B)} (lo de hoy + ${n(estado.b,1)} %)`;$("o-t").textContent=`${T} %`;
+  const filas=[["Comprar todo hoy",P.costo_hoy],["Contrato a plazo",P.forward]].map(([s,c])=>({s,med:c,p95:null,p:met.map(()=>c>B?100:0)}))
+    .concat(P.mezclas.map(x=>({s:nomX(x),med:costoQ("motor",x/100,500),p95:costoQ("motor",x/100,950),p:met.map(m=>supera(m,x/100,B))}))).sort((a,b)=>a.p[1]-b.p[1]);
+  const ver=f=>{const k=f.p.filter(p=>p<=T).length;return f.p95==null?(k?"Cumple":"No cumple"):k===3?"Cumple con los tres métodos":k?`Depende del método: cumple con ${k} de 3`:"No cumple con ninguno"};
+  const si=filas.filter(f=>f.p.every(p=>p<=T)).length;
+  $("p-titulo").innerHTML=`Con ese presupuesto y esa tolerancia, <b>${si} de ${filas.length}</b> estrategias cumplen con los tres métodos.`;
+  $("p-que").textContent=`Ejemplo ilustrativo: pagar ${Object.entries(P.montos).map(([d,m])=>n(m.monto)+" "+d).join(", ").replace(/, ([^,]*)$/," y $1")} dentro de ${P.meses} meses. Comprarlo todo el ${fecha(P.fecha)} costaba ${mill(P.costo_hoy)}.`;
+  const caja=$("g-pagos"),W=ancho(caja),ch=W<560,fil=ch?72:78,mi={l:ch?4:176,r:ch?56:74,t:24,b:28},H=mi.t+mi.b+fil*P.mezclas.length;
+  const a=Math.min(...met.map(m=>costoQ(m,0,5))),b=Math.max(...met.map(m=>costoQ(m,0,995)),P.costo_hoy*1.205);
+  const X=v=>mi.l+(v-a)/(b-a)*(W-mi.l-mi.r),K=ch?38:64,an=(b-a)/K;
+  const masa=P.mezclas.map(x=>{const c=[];let ant=supera(estado.m,x/100,a);for(let i=1;i<=K;i++){const z=supera(estado.m,x/100,a+i*an);c.push(ant-z);ant=z}return c});
+  let g="";
+  for(const v of marcas(a,b,ch?3:6))g+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle">${n(v/1e6)}</text><line x1="${X(v)}" x2="${X(v)}" y1="${mi.t}" y2="${H-mi.b}" stroke="var(--rejilla)"/>`;
+  P.mezclas.forEach((x,j)=>{const y0=mi.t+fil*(j+1)-6,mx=Math.max(...masa[j]),al=fil-(ch?32:20),w=(W-mi.l-mi.r)/K;
+    masa[j].forEach((p,i)=>{if(p<=.02)return;const iz=a+i*an,h=Math.max(1,p/mx*al),corte=Math.min(1,Math.max(0,(B-iz)/an)),X0=X(iz)+.5,w1=w-1;
+      if(corte>0)g+=`<rect x="${X0}" y="${y0-h}" width="${w1*corte}" height="${h}" fill="var(--gris-r)" opacity=".55"/>`;
+      if(corte<1)g+=`<rect x="${X0+w1*corte}" y="${y0-h}" width="${w1*(1-corte)}" height="${h}" fill="var(--azul-r)"/>`});
+    g+=`<line x1="${mi.l}" x2="${W-mi.r}" y1="${y0}" y2="${y0}" stroke="var(--regla)"/>`;
+    g+=ch?`<text class="f" x="${mi.l}" y="${y0-fil+24}">${x?x+" % hoy":"Todo en cuotas"}</text>`:`<text class="f" x="0" y="${y0-8}">${nomX(x)}</text>`;
+    g+=`<text class="f" x="${W}" y="${y0-6}" text-anchor="end">${prob(supera(estado.m,x/100,B))}</text>`});
+  g+=`<line x1="${X(B)}" x2="${X(B)}" y1="${mi.t-4}" y2="${H-mi.b}" stroke="var(--tinta)" stroke-width="1.5" stroke-dasharray="5 4"/><text class="f" x="${Math.min(X(B),W-mi.r-46)}" y="12" text-anchor="middle">Presupuesto</text><text x="${W}" y="12" text-anchor="end">Se pasa</text>`;
+  caja.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Distribución del costo de cuatro estrategias frente al presupuesto. Las probabilidades están en la tabla de abajo.">${g}</svg><ul class="clave"><li><i style="background:var(--gris-r);opacity:.55"></i>Dentro del presupuesto</li><li><i style="background:var(--azul-r)"></i>Se pasa</li><li>Costo total en millones de pesos</li></ul>`;
+  $("t-pagos").innerHTML=`<table><thead><tr><th>Estrategia</th><th class="solo-ancho">Costo mediano</th><th class="solo-ancho">95 de cada 100 cuestan menos de</th><th>Ventanas históricas</th><th>Motor conjunto</th><th>Motor sin filtrar</th></tr></thead><tbody>${filas.map(f=>`<tr><th scope="row">${f.s}<span class="ver">${ver(f)}</span></th><td class="solo-ancho">${mill(f.med)}</td><td class="solo-ancho">${f.p95==null?"costo cierto":mill(f.p95)}</td>${f.p.map(p=>`<td>${prob(p)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  $("p-pie").textContent=`Las tres últimas columnas son la probabilidad de pasarse del presupuesto con cada método; ninguna tiene respaldo fuera de muestra. El orden no es una preferencia: no cuenta lo que cuesta tener el dinero hoy. El contrato a plazo usa primas ilustrativas (${Object.entries(P.montos).map(([d,m])=>`${d} ${n(m.prima,1)} %`).join(", ")} anual), no cotizaciones. No incluye comisiones ni impuestos.`;
+}
+
+/* --- Cómo se mueven juntas --- */
+function juntas(){
+  const C=D.correlaciones,p=C.periodos[estado.p],M=p.matriz,N=C.divisas;let mx=[-2],mn=[2];
+  M.forEach((f,i)=>f.forEach((v,j)=>{if(j<i){if(v>mx[0])mx=[v,i,j];if(v<mn[0])mn=[v,i,j]}}));
+  const nom=i=>D.rango[N[i]].nombre.toLowerCase(),el=i=>"el "+nom(i);
+  $("j-titulo").innerHTML=`Las que más se parecen son ${el(mx[2])} y ${el(mx[1])} <b>(${n(mx[0],2)})</b>; las que menos, ${el(mn[2])} y ${el(mn[1])} <b>(${n(mn[0],2)})</b>.`;
+  $("j-per").innerHTML=C.periodos.map((q,i)=>`<button aria-pressed="${i===estado.p}" data-i="${i}">${q.nombre}</button>`).join("");
+  $("j-n").textContent=`${n(p.n)} días, de ${fecha(p.desde)} a ${fecha(p.hasta)}.`;
+  const osc=matchMedia("(prefers-color-scheme:dark)").matches;
+  $("g-calor").innerHTML=`<table class="calor"><caption class="nota" style="text-align:left;padding-bottom:8px">Más intenso: se mueven más parecido</caption><thead><tr><th></th>${N.slice(0,-1).map(d=>`<th scope="col">${d}</th>`).join("")}</tr></thead><tbody>${N.slice(1).map((d,i)=>`<tr><th scope="row">${d}</th>${N.slice(0,-1).map((e,j)=>{if(j>i)return"<td></td>";const v=M[i+1][j],o=Math.max(.06,v);return `<td title="${esc(D.rango[d].nombre)} y ${esc(D.rango[e].nombre.toLowerCase())}: ${n(v,2)}" style="background:rgba(var(--tono),${o.toFixed(2)});color:${osc?(o>.62?"#0b1220":"var(--tinta)"):(o>.6?"#fff":"var(--tinta)")}">${n(v,2)}</td>`}).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+/* --- Qué tan confiable es --- */
+function confianza(){
+  const E=D.evidencia,hs=Object.keys(Object.values(E)[0]),t=Object.values(E).flatMap(o=>Object.values(o)),r=t.filter(x=>x.estado==="respaldado").length;
+  $("c-titulo").innerHTML=`Solo <b>${r} de ${t.length}</b> casillas tienen un pronóstico central respaldado.`;
+  $("t-sem").innerHTML=`<table class="semaforo"><thead><tr><th>Días hábiles</th>${hs.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${Object.keys(D.rango).map(d=>`<tr><th scope="row">${D.rango[d].nombre}</th>${hs.map(h=>{const x=E[d][h],e=EST[x.estado];return `<td title="${esc(x.motivo)}"><i class="ic ${x.estado}" role="img" aria-label="${e[0]}: ${esc(x.motivo)}"></i><span class="t">${x.estado==="respaldado"?e[0]:x.motivo.includes("no aprobada")?"No aprobado":"Sin prueba"}</span></td>`}).join("")}</tr>`).join("")}</tbody></table>`;
+  $("c-clave").innerHTML=`<li>${ico('respaldado')} Respaldado: pasó su prueba</li><li>${ico('descriptivo')} Descriptivo: solo se midió el rango</li>`+(t.some(x=>x.estado==="sin_respaldo")?`<li>${ico('sin_respaldo')} Sin respaldo: no se midió</li>`:"");
+  $("c-sello").href=D.enlace_sello;
+  $("c-enl").innerHTML=D.enlaces.map(e=>`<li><a href="${esc(e.url)}">${esc(e.titulo)}</a><span>${esc(e.que)}</span></li>`).join("");
+}
+
+/* --- navegación --- */
+const VISTA={rango,comparar,juntas,confianza},tabs=[...document.querySelectorAll("[role=tab]")];
+let actual="rango";
+const pintar=()=>VISTA[actual]();
+function abrir(v,foco){actual=VISTA[v]?v:"rango";tabs.forEach(t=>{const s=t.getAttribute("aria-controls")===actual;t.setAttribute("aria-selected",s);t.tabIndex=s?0:-1;$(t.getAttribute("aria-controls")).hidden=!s;if(s&&foco)t.focus()});pintar()}
+tabs.forEach((t,i)=>{t.onclick=()=>{const v=t.getAttribute("aria-controls");history.replaceState(null,"","#"+v);abrir(v)};
+  t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)abrir(tabs[(i+k+tabs.length)%tabs.length].getAttribute("aria-controls"),true)}});
+function iniciar(){
+  $("aviso").textContent=D.aviso;
+  $("h").innerHTML=Object.keys(D.rango[estado.d].horizontes).map(h=>`<option value="${h}">${PLAZO[h]}</option>`).join("");$("h").value=estado.h;
+  $("d").innerHTML=Object.entries(D.rango).map(([d,r])=>`<option value="${d}">${r.frase}</option>`).join("");$("d").value=estado.d;
+  $("m").innerHTML=Object.entries({ventanas:"historial de ventanas reales",motor:"motor conjunto",sensibilidad:"motor sin filtrar"}).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");$("m").value=estado.m;
+  estado.b??=D.pagos.margen;estado.t??=D.pagos.tolerancia;$("b").value=estado.b;$("t").value=estado.t;
+  abrir(location.hash.slice(1)||actual)}
+$("h").onchange=e=>{estado.h=e.target.value;rango()};$("d").onchange=e=>{estado.d=e.target.value;rango()};$("m").onchange=e=>{estado.m=e.target.value;comparar()};
+$("b").oninput=e=>{estado.b=+e.target.value;comparar()};$("t").oninput=e=>{estado.t=+e.target.value;comparar()};
+$("j-per").onclick=e=>{const i=e.target.dataset.i;if(i!=null){estado.p=+i;juntas();$("j-per").children[i].focus()}};
+addEventListener("hashchange",()=>abrir(location.hash.slice(1)));
+let w=innerWidth;addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth;pintar()}});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",pintar);
+iniciar();
+/* La página trae sus datos. Si en el repositorio hay un pronóstico más nuevo con el mismo formato, lo usa. */
+fetch("/*EN_LINEA*/").then(r=>r.ok?r.json():null).then(N=>{if(N&&N.version===D.version&&N.sello>D.sello){D=N;iniciar()}}).catch(()=>{});
+</script>
+</body>
+</html>
