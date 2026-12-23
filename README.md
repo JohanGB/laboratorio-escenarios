@@ -1,13 +1,14 @@
-# Laboratorio de Escenarios
+# Vektor FX — Laboratorio de Escenarios
 
-**Español** · [English](README.en.md) · En el [portafolio](https://johangb.github.io) aparece como **Vektor FX**.
+**Español** · [English](README.en.md) · [Portafolio](https://johangb.github.io)
 
-Proyecto de portafolio que responde, con la TRM (pesos por dólar), una pregunta práctica:
+Proyecto de portafolio que responde, para siete divisas contra el peso colombiano, una pregunta práctica:
 **¿qué rango de resultados es razonable esperar, y qué tan confiable es ese rango?**
+Empezó con la TRM (pesos por dólar) y se amplió a euro, peso mexicano, yen, yuan, franco suizo y real.
 El caso de uso es «compra de dólares»: comprar todo hoy frente a comprar en cuotas.
 
-> **No es asesoría financiera.** Los rangos describen incertidumbre estadística; no son
-> pronósticos ni recomendaciones. Las cifras de meta, número de compras y margen del caso
+> **No es asesoría financiera; los rangos describen incertidumbre estadística, no promesas.**
+> No son recomendaciones. Las cifras de meta, número de compras y margen del caso
 > son valores ilustrativos del autor.
 
 ## El resultado, sin adornos
@@ -41,6 +42,25 @@ motor prerregistrado arrastra, amplificada unas 2,1 veces, la depreciación de l
 banda cambiaria (1991-1999, 23 % de los datos). **Ninguna tiene respaldo fuera de muestra** y
 el reporte las presenta juntas. Se publicó el hallazgo en vez de esconderlo.
 
+## Más allá del dólar: seis divisas y un semáforo
+
+Una segunda prueba prerregistrada, corrida **una sola vez** el 9-dic-2026, evaluó euro, peso
+mexicano, yen, yuan, franco suizo y real ([reporte](reports/prueba_multidivisa.md)).
+
+- A un día, LightGBM por cuantiles mejoró a su línea base en **5 de 6 divisas** (CRPS/base 0,979 a
+  0,991). **MXN no se confirmó** (p de Holm 0,088).
+- Las mejoras son pequeñas (0,9 % a 2,1 %) y cuatro de los cinco p de Holm son 0,045, apenas bajo el
+  umbral. Es casi lo contrario de lo que se escribió antes de abrir los datos, y se publica como salió.
+- El periodo 2020-2026 se declaró «parcialmente visto»: la mitad de cada cruce es la TRM.
+
+El [semáforo de evidencia](reports/evidencia.md) resume qué se puede afirmar de cada divisa a cada
+horizonte. Se calcula de los resultados de las dos pruebas, y el programa **se niega a mostrar un
+pronóstico central** donde no hay una hipótesis aprobada: son 6 casillas de 42, todas a un día. En
+las demás solo da el rango.
+
+La evaluación hacia adelante está **en curso**: cada semana se sella un pronóstico antes de conocer
+el resultado (`pronosticos/`), y no habrá prueba formal hasta reunir 40 sellos vencidos.
+
 ## Cómo se garantiza que no se hizo trampa
 
 - **Prerregistro con candado por hash** (`docs/prerregistro.md`, etiquetas git
@@ -54,7 +74,7 @@ el reporte las presenta juntas. Se publicó el hallazgo en vez de esconderlo.
   fuera de muestra la respalda o «sin respaldo fuera de muestra».
 - **Auditoría independiente** de la prueba final (`docs/auditoria_independiente.md`): sus
   hallazgos se corrigieron o quedaron cubiertos por pruebas (`tests/test_auditoria_h1.py`).
-- 498 pruebas automáticas (`pytest`), incluidas pruebas de fuga de información; la integración
+- 515 pruebas automáticas (`pytest`), incluidas pruebas de fuga de información; la integración
   continua de GitHub corre todas salvo las dos marcadas como lentas.
 
 ## Ejecutarlo (Windows, PowerShell)
@@ -89,10 +109,11 @@ tamaño; ver `docs/decisiones.md` para verificar sus SHA-256.
 ```
 data/raw/            datos originales, inmutables
 data/processed/      se regenera desde raw
-data/respaldo/       resumen de la prueba final, con hash
+data/respaldo/       resumen de las dos pruebas prerregistradas, con hash
+pronosticos/         pronósticos sellados cada semana, antes de conocer el resultado
 docs/                prerregistro, decisiones, supuestos, uso de IA, estado
 docs/prompts/        instrucciones de trabajo dadas a la IA, por versión
-reports/             fase 0 (exploración), fase 2 (desarrollo), prueba final, caso
+reports/             exploración, desarrollo, las dos pruebas, semáforo de evidencia y caso
 src/laboratorio/     datos · modelos · backtest · motor · reportes
 tests/
 ```
@@ -104,7 +125,8 @@ Documentos clave: [prerregistro](docs/prerregistro.md) · [decisiones](docs/deci
 
 ## Limitaciones
 
-- Una sola serie (TRM) y un solo régimen de flotación de 27 años: pocos episodios de estrés.
+- Un solo régimen de flotación de 27 años y divisas que comparten la TRM: pocos episodios de estrés, y no
+  son siete pruebas independientes.
 - A 63 días o más hay muy pocas ventanas independientes; casi cualquier cobertura es «compatible».
 - Las variables externas y las tasas entran por rezago; sus revisiones no se modelan.
 - Proyecto personal de portafolio, sin respaldo de ninguna entidad financiera.

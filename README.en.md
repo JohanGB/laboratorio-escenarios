@@ -77,8 +77,12 @@ multi-currency data with no gap-filling (M1), a joint simulation engine with exa
 - Since 15 December 2026, forecasts are **sealed** weekly in `pronosticos/` and never edited. The
   first formal evaluation needs at least 40 seals whose 63-day horizon has passed.
 
+- An **evidence traffic light** (M4) is computed from both tests for each currency and horizon. The
+  program refuses to show a central forecast unless its hypothesis passed: 6 cells out of 42, all
+  one day ahead. Everywhere else it only gives the range.
+
 Details (in Spanish): [preregistration](docs/prerregistro_multidivisa.md) ·
-[report](reports/prueba_multidivisa.md).
+[report](reports/prueba_multidivisa.md) · [traffic light](reports/evidencia.md).
 
 ## Running it (Windows, PowerShell)
 

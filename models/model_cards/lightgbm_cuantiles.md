@@ -3,7 +3,10 @@
 Datos de desarrollo con hash 641393c5df0c869b (trm.csv). Corrida: runs/backtest_desarrollo/lightgbm_cuantiles.json.
 Los rangos describen incertidumbre estadística; no son recomendaciones financieras.
 
-**Estado:** sobrevive solo a **1 día** (único modelo en el MCS, Holm p < 0,001). Sin confirmar: falta la prueba final.
+**Estado:** útil solo a **1 día**. En desarrollo fue el único modelo en el MCS (Holm p < 0,001). La prueba final
+lo **confirmó** para USD (16-nov-2026: CRPS/base 0,977, Holm p < 0,001; `reports/prueba_final.md`) y la prueba
+multidivisa para EUR, JPY, CNY, CHF y BRL, **no** para MXN (9-dic-2026; `reports/prueba_multidivisa.md`). Sus colas
+quedan cortas: no sirve como medida de riesgo extremo.
 
 ## Qué es
 Un modelo LightGBM por cuantil (11 niveles, de 1 % a 99 %) y por horizonte. Predice el rendimiento
