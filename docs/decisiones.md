@@ -647,3 +647,22 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   reexportó SUAMECA con las mismas 55 columnas; ningún dato anterior cambió. Esta vez el script sí pudo
   leer la portada del Banco. La próxima decisión es el 29-ene-2027.
 - **Segundo sello** (`pronosticos/2026-12-21.json`): lunes, primer día hábil, sin motivo fuera de día.
+
+## 22-dic-2026 · M4 (semáforo de evidencia), delegada por el autor
+- `motor/evidencia.py` calcula el estado de cada divisa × horizonte con `data/respaldo/prueba_final.json` (USD) y el
+  nuevo `data/respaldo/prueba_multidivisa.json`. Este último lo genera `motor respaldo_divisas` con las funciones
+  del reporte publicado, tras comprobar contra `HECHO.json` los resultados del paquete del autor (202 de
+  202 SHA-256 coinciden). Una prueba lo compara con las cifras publicadas.
+- **Confirmatoria que no pasó (MXN a 1 día; USD a 5, 21 y 63) = «descriptivo», no «sin respaldo».** La fase M4
+  no lo decía. Su cobertura sí se midió, y el motivo escribe «confirmatoria no aprobada». La consecuencia es
+  la misma en los dos estados: no hay pronóstico central.
+- **La mediana exige además que el modelo sea el que pasó la prueba.** Una casilla respaldada no presta su
+  respaldo a otro modelo.
+- El rango mostrado va del 5 % al 95 %. A 1 día es de `lightgbm_cuantiles`, cuyas colas quedan cortas; por eso
+  la cobertura de la tabla se rotula como la del motor de escenarios y no la de ese modelo.
+- `reports/evidencia.md` usa cuantiles ya sellados: no pronostica de nuevo. No se regenera solo con cada sello.
+- Este cambio altera `hash_codigo` en `main`. Los sellos semanales salen de la rama
+  `m3-prerregistro-borrador` del equipo del autor y no se afectan; cada sello guarda su propio hash.
+- **M7, parte de texto:** título, aviso con la frase exacta de la regla 3, resultados de M3 y estado de la
+  evaluación prospectiva en el README. Las secciones del resultado, la cifra delicada y las garantías no cambian de
+  contenido. La captura y el enlace de la web esperan a M6.

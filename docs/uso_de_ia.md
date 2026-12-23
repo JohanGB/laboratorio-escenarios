@@ -9,6 +9,10 @@ El autor define las preguntas, aprueba las decisiones y ejecuta las corridas fin
   borrador (candado por hash, caché, interrupciones, fin de línea).
 - Redactó los documentos, que el autor leyó y aprobó.
 
+- En la ampliación a siete divisas (fases M0 a M4) escribió los datos, el motor conjunto, la segunda prueba,
+  los sellos semanales y el semáforo de evidencia. El autor respondió las preguntas del prerregistro
+  multidivisa; la IA hizo la corrida única. El semáforo se hizo con las decisiones delegadas por el autor.
+
 ## Qué decidió y verificó el autor
 - La pregunta, el caso de uso, los supuestos ilustrativos y los umbrales del prerregistro.
 - Cerrar el prerregistro y hacer los commits y las etiquetas.

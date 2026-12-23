@@ -3,9 +3,13 @@
                                                [--trayectorias 10000] [--semilla 20240501]
     python -m laboratorio.motor reproducir runs/<corrida>/ficha.json [--raiz .]
     python -m laboratorio.motor respaldo [--raiz .]
+    python -m laboratorio.motor evidencia [--raiz .] [--sello pronosticos/AAAA-MM-DD.json]
+    python -m laboratorio.motor respaldo_divisas [--raiz .]
 (con PYTHONPATH=src, o tras `pip install -e .`)
 
-`respaldo` resume la prueba final ya terminada en data/respaldo/prueba_final.json (una vez).
+`respaldo` resume la prueba final ya terminada en data/respaldo/prueba_final.json (una vez);
+`respaldo_divisas` hace lo mismo con la evaluación multidivisa. `evidencia` escribe el semáforo
+divisa × horizonte en reports/evidencia.md.
 """
 from __future__ import annotations
 
@@ -32,7 +36,21 @@ def main(argv=None) -> int:
     r.add_argument("--raiz", default=".")
     s = sub.add_parser("respaldo", help="resume la prueba final para las líneas de respaldo del caso")
     s.add_argument("--raiz", default=".")
+    e = sub.add_parser("evidencia", help="semáforo de evidencia por divisa y horizonte")
+    e.add_argument("--raiz", default=".")
+    e.add_argument("--sello", default=None, help="archivo de pronosticos/ (por defecto, el último)")
+    d = sub.add_parser("respaldo_divisas", help="resume la evaluación multidivisa para el semáforo")
+    d.add_argument("--raiz", default=".")
     args = p.parse_args(argv)
+
+    if args.cmd == "evidencia":
+        from . import evidencia
+        print(evidencia.generar(args.raiz, args.sello))
+        return 0
+    if args.cmd == "respaldo_divisas":
+        from . import respaldo_divisas
+        print(respaldo_divisas.generar(args.raiz))
+        return 0
 
     if args.cmd == "respaldo":
         from . import respaldo
