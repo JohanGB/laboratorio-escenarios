@@ -637,3 +637,13 @@ Formato: fecha · decisión · alternativa descartada · motivo. Las decisiones 
   Se prefiere un hueco a un sello con una tasa sin comprobar, porque un sello no se corrige.
 - **Entorno**: los sellos automáticos salen del PC del autor (Windows, Python 3.11.9) y el primero
   salió de la nube (Linux, Python 3.13.18). Cada sello guarda sus versiones y su hash de entorno.
+
+## 21-dic-2026 · M3 (segundo sello y cambio de la fuente de la TRM)
+- **TRM**: la tarea de las 7:40 p. m. falló porque datos.gov.co retiró `rows.csv` (HTTP 410). El script
+  baja ahora la misma tabla de la API (`resource/32sa-8pi3.csv`) y la guarda con el formato original;
+  `data/raw/MANIFEST.csv` no se toca porque describe la descarga de noviembre. El histórico coincide fila
+  por fila con los archivos del 14-nov y del 15-dic. El registro guarda el SHA-256 de la respuesta.
+- **Tasa de política**: subió de 12,25 % a 12,5 % (decisión del 18-dic, vigente desde el 21-dic). Se
+  reexportó SUAMECA con las mismas 55 columnas; ningún dato anterior cambió. Esta vez el script sí pudo
+  leer la portada del Banco. La próxima decisión es el 29-ene-2027.
+- **Segundo sello** (`pronosticos/2026-12-21.json`): lunes, primer día hábil, sin motivo fuera de día.

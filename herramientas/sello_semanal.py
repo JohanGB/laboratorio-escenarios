@@ -6,7 +6,7 @@
          --proxima-decision 2026-12-18              # lectura a mano de la tasa (no descarga ni sella)
 
 Pasos: (a) descarga a data/al_dia/raw/ las series de FRED y la TRM de Superfinanciera, con las URL
-de data/raw/MANIFEST.csv; (b) deja allí la copia más reciente de los tres archivos que se exportan a
+de data/raw/MANIFEST.csv (la de la TRM se cambia por la que la reemplazó: ver REEMPLAZOS); (b) deja allí la copia más reciente de los tres archivos que se exportan a
 mano (SUAMECA, TRM del Banco de la República, IPC del DANE); (c) corre la limpieza; compara la tasa
 de política con la que publica el Banco de la República; (d) sella; (e) sube la rama actual.
 Todo queda en data/al_dia/sello.log.
@@ -28,6 +28,7 @@ import argparse
 import csv
 import hashlib
 import html
+import io
 import json
 import os
 import re
@@ -36,12 +37,19 @@ import subprocess
 import sys
 import urllib.request
 from datetime import date, datetime
+from decimal import Decimal
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 AL_DIA = Path("data") / "al_dia"
 FUENTES = ("https://fred.stlouisfed.org/", "https://www.datos.gov.co/")   # las que se descargan solas
 MANUALES = ("banrep_suameca", "trm_banrep", "ipc_dane")
+# datos.gov.co retiró rows.csv el 21-dic-2026 (HTTP 410). El manifiesto no se toca, porque describe la
+# descarga original; se baja de la API que la reemplaza y se guarda con el formato de siempre.
+REEMPLAZOS = {
+    "https://www.datos.gov.co/api/views/32sa-8pi3/rows.csv?accessType=DOWNLOAD":
+        "https://www.datos.gov.co/resource/32sa-8pi3.csv?$order=vigenciadesde%20DESC&$limit=50000",
+}
 URL_BANREP = "https://www.banrep.gov.co/es"
 # Mensajes de laboratorio.pronostico.sellos que significan «hoy no toca sellar», no un error.
 NO_TOCA = ("ya existe el sello", "ya hay un sello en la semana", "no es el primer día hábil")
@@ -77,6 +85,26 @@ def fuentes(raiz: Path) -> dict[str, str]:
                 for r in csv.DictReader(f) if r["url"].startswith(FUENTES)}
 
 
+def trm_formato_original(datos: bytes) -> bytes:
+    """El CSV de la API de la TRM con el formato de rows.csv: encabezado en mayúsculas, fechas
+    DD/MM/AAAA, dos decimales y de la más reciente a la más antigua. No cambia ningún valor."""
+    filas = list(csv.DictReader(io.StringIO(datos.decode("utf-8-sig"))))
+    if not filas or not {"valor", "unidad", "vigenciadesde", "vigenciahasta"} <= set(filas[0]):
+        raise ValueError(f"la respuesta no es la tabla de la TRM: {datos[:60]!r}")
+
+    def fecha(x: str) -> str:
+        return datetime.fromisoformat(x).strftime("%d/%m/%Y")
+
+    def valor(x: str) -> str:
+        v = Decimal(x)
+        return f"{v:.2f}" if v == round(v, 2) else x
+    filas.sort(key=lambda r: r["vigenciadesde"], reverse=True)
+    lineas = ["VALOR,UNIDAD,VIGENCIADESDE,VIGENCIAHASTA"]
+    lineas += [f"{valor(r['valor'])},{r['unidad']},{fecha(r['vigenciadesde'])},{fecha(r['vigenciahasta'])}"
+               for r in filas]
+    return ("\n".join(lineas) + "\n").encode("utf-8")
+
+
 def _fechados(carpeta: Path, prefijo: str, extension: str) -> list[tuple[str, Path]]:
     """[(AAAAMMDD, ruta)] de los archivos `<prefijo>[_...]_<AAAAMMDD>.<extension>`, por fecha."""
     if not carpeta.exists():
@@ -104,9 +132,14 @@ def descargar_fuentes(raiz: Path, hoy: date, bajar, log) -> dict[str, str]:
     datos = {}
     for prefijo, url in fuentes(raiz).items():
         try:
-            datos[prefijo] = bajar(url)
+            datos[prefijo] = bajar(REEMPLAZOS.get(url, url))
+            if url in REEMPLAZOS:
+                original = hashlib.sha256(datos[prefijo]).hexdigest()
+                datos[prefijo] = trm_formato_original(datos[prefijo])
+                log(f"a) {prefijo}: bajado de {REEMPLAZOS[url]} (SHA-256 de la respuesta {original}) "
+                    "y pasado al formato original")
         except Exception as e:
-            raise Fallo(f"{prefijo}: no se pudo descargar {url} ({e})") from e
+            raise Fallo(f"{prefijo}: no se pudo descargar {REEMPLAZOS.get(url, url)} ({e})") from e
         _validar(prefijo, url, datos[prefijo], raiz)
     carpeta = raiz / AL_DIA / "raw"
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -306,7 +339,8 @@ def ejecutar(raiz: Path = RAIZ, hoy: date | None = None, en_seco: bool = False,
             log("== fin: en seco, no se selló ==")
             return 0
         notas = (f"Descarga automática (herramientas/sello_semanal.py) del {cuando}, de las URL de "
-                 "data/raw/MANIFEST.csv. SHA-256: " + "; ".join(f"{n} {h}" for n, h in sha.items())
+                 "data/raw/MANIFEST.csv (TRM: API de datos.gov.co que reemplaza a rows.csv, pasada al "
+                 "formato original). SHA-256 de los archivos guardados: " + "; ".join(f"{n} {h}" for n, h in sha.items())
                  + f". Exportados a mano: {', '.join(manuales)}. Comprobación: {politica}.")
         subir(raiz, sellar(raiz, notas, correr, log), log)
     except Fallo as e:
