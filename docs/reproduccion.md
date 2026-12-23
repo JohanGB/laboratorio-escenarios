@@ -56,3 +56,28 @@ etiqueta `corrida-200b84c2c1a1` (debe dar `7fece992…`).
 - `tests/test_reproduccion.py::test_hashes_de_archivo_de_la_ficha_vigente_con_crlf`: con CRLF
   (Windows) los hashes de archivo coinciden tal cual; con LF (Linux), una vez llevado el
   contenido a CRLF.
+
+## Los dos `hash_codigo` (hallazgo I9)
+
+Hay dos cálculos con el mismo nombre. No se unifican porque cada uno está escrito en registros que no se reescriben:
+
+| Dónde | Qué cubre | Cómo se calcula | En qué registros está |
+|---|---|---|---|
+| `motor/ficha.hash_codigo` | los `.py` de `src/laboratorio` | SHA-256 de la lista JSON [ruta, SHA-256 del archivo] | `runs/<id>/ficha.json` de los casos |
+| `backtest/final.hash_codigo` | los `.py` de `src/` | SHA-256 de ruta y contenido, uno tras otro | `HECHO.json` e `INICIADA.json` de las dos pruebas, y los sellos |
+
+Los dos convierten CRLF en LF. Para el mismo código dan valores distintos: solo se comparan hashes del mismo tipo.
+
+## Cifras sin `#hash` (hallazgos I5 e I6)
+
+`reports/prueba_final.md` y `reports/fase2*.md` son anteriores al sistema de cifras o se escribieron con otro generador, y
+no llevan un `#hash` por número. No se añaden: son resultados ya publicados y cambiarlos rompería su propio registro.
+Su garantía es otra: `HECHO.json` guarda el SHA-256 de cada archivo de resultados. Los reportes del motor
+(`compra_dolares`, `m2_conjunto`, `evidencia` y `pagos_multidivisa`) sí llevan el hash de cada cifra.
+
+## Resultados por origen de las dos pruebas (hallazgo I2)
+
+Los `.csv.gz` de `runs/prueba_final*/` y `runs/prueba_multidivisa*/` no están en git por su tamaño. Sus SHA-256 sí
+(`HECHO.json`), así que cualquier copia se puede comprobar. Falta publicarlos en una Release de GitHub, que
+requiere permisos que solo tiene el autor. Mientras tanto, un tercero puede comprobar los resúmenes
+(`data/respaldo/`), pero no recalcular las coberturas.

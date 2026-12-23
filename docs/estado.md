@@ -9,7 +9,7 @@ Vektor FX (fases M0-M7, docs/prompts/PROMPT_VEKTOR_FX.md). M0, M1 y M2 cerrados 
 - La carpeta local sigue `main`; hacer `git pull` para traer los sellos.
 - Regla vigente: ninguna salida previa a la corrida da valores de las divisas nuevas con fecha ≥ 2020-01-01; solo conteos.
 - Prueba final (16-nov): única confirmatoria con ÉXITO = `lightgbm_cuantiles` a h = 1 (CRPS/base 0,977). Caso compra de dólares: corrida vigente 6506dbba3261.
-- **M4 (22-dic)**: semáforo de evidencia (`motor evidencia`, reports/evidencia.md): 6 casillas respaldadas de 42; fuera de ellas no hay mediana. README al día con M3 y el aviso de la regla 3 (parte de texto de M7).
-- **M5 (23-dic)**: caso `pagos_multidivisa` (`python -m laboratorio.motor pagos_multidivisa`, reports/pagos_multidivisa.md, ficha 489787d3dec5): tres métodos siempre juntos, primas de forward ilustrativas.
-- **Falta**: M6 (web) y la captura de M7. F6 sin corregir: I2 (los csv.gz no están en una Release), I5/I6, I9 y menores.
+- **M4 (22-dic)**: semáforo de evidencia (`motor evidencia`, reports/evidencia.md): 6 casillas respaldadas de 42; fuera de ellas no hay mediana. **M5 (23-dic)**: caso `pagos_multidivisa` (`python -m laboratorio.motor pagos_multidivisa`, reports/pagos_multidivisa.md, ficha 489787d3dec5): tres métodos siempre juntos, primas de forward ilustrativas.
+- **M6 y M7 (23-dic)**: página `web/` (`python -m laboratorio.web`), publicada en johangb.github.io/demo/vektor-fx.html; `web.yml` la actualiza tras cada sello. Fases M0-M7 cerradas; renombrar el repositorio lo decide el autor.
+- F6: I5, I6 e I9 documentados (docs/reproduccion.md); I2 pendiente del autor (subir los csv.gz como Release); quedan menores sin lista en el repositorio.
 - Git: `* -text` salvo `*.py` y `docs/prerregistro*.md` (`eol=lf`). data/processed y runs/**/*.csv.gz ignorados. Repo PÚBLICO. Licencias MIT (código) y CC BY 4.0 (docs, reports, runs, respaldo, supuestos).

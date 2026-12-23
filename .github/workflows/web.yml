@@ -1,0 +1,65 @@
+name: web
+
+# Después de cada sello semanal, vuelve a generar la página (web/) y el semáforo con el sello nuevo.
+# No sella ni toca pronosticos/. El portafolio publica una copia que lee web/datos.json de main.
+on:
+  workflow_run:
+    workflows: ["sello semanal"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-main
+
+jobs:
+  web:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/Bogota
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: ¿Hay un sello que la página no tenga?
+        id: falta
+        run: |
+          ultimo=$(ls pronosticos/*.json | sort | tail -1 | xargs basename -s .json)
+          publicado=$(python3 -c "import json; print(json.load(open('web/datos.json', encoding='utf-8'))['sello'])")
+          echo "sello: $ultimo; página: $publicado"
+          [ "$ultimo" = "$publicado" ] && [ "${{ github.event_name }}" != workflow_dispatch ] && r=no || r=si
+          echo "r=$r" >> "$GITHUB_OUTPUT"
+          echo "ultimo=$ultimo" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.falta.outputs.r == 'si'
+        with:
+          python-version: "3.13.18"
+      - name: Generar
+        if: steps.falta.outputs.r == 'si'
+        run: |
+          pip install -e . -c requirements-prueba-multidivisa.txt
+          python -m laboratorio.datos.limpieza
+          mkdir -p data/al_dia/raw
+          cp data/sello/*.xlsx data/al_dia/raw/
+          cp data/sello/politica_banrep.json data/al_dia/
+          # Solo descarga y limpia, para la línea de historia. Si falla, la página conserva la anterior.
+          python herramientas/sello_semanal.py --en-seco || rm -rf data/al_dia/processed
+          python -m laboratorio.motor evidencia
+          python -m laboratorio.web
+      - name: Subir si cambió
+        if: steps.falta.outputs.r == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web reports/evidencia.md
+          git diff --cached --quiet && { echo "sin cambios"; exit 0; }
+          git commit -m "Web y semáforo con el sello del ${{ steps.falta.outputs.ultimo }}"
+          git pull --rebase origin main
+          git push origin HEAD:main

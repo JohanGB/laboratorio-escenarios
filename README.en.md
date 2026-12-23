@@ -2,6 +2,8 @@
 
 [Español](README.md) · **English** · In the [portfolio](https://johangb.github.io/en/) it appears as **Vektor FX**.
 
+**[Open the page](https://johangb.github.io/demo/vektor-fx.html)** (in Spanish): each currency's range, the strategy comparison and the evidence traffic light.
+
 A portfolio project that uses the TRM (Colombian pesos per US dollar, the official daily rate)
 to answer a practical question:
 **what range of outcomes is reasonable to expect, and how reliable is that range?**
