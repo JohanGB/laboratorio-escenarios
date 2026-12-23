@@ -1,0 +1,61 @@
+name: sello semanal
+
+# Sella en la nube, sin depender del PC del autor (sección 7 de docs/prerregistro_multidivisa.md).
+# Lunes y martes de Bogotá (UTC-5), 7:47, 8:47, 9:47 y 10:47 p. m.: GitHub puede atrasar o saltarse
+# una hora, y el martes cubre los lunes festivos. Si la semana ya tiene sello, no hace nada.
+# Si falla o falta el sello de la semana, la ejecución queda en rojo y GitHub avisa por correo.
+#
+# Tras cada reunión del Banco de la República, si cambia la tasa: poner en data/sello/ el SUAMECA nuevo
+# (banrep_suameca_consolidado_AAAAMMDD.xlsx) y actualizar data/sello/politica_banrep.json.
+on:
+  schedule:
+    - cron: "47 0-3 * * 2,3"
+  workflow_dispatch:
+  pull_request:          # en un PR solo prueba en seco: no sella ni sube
+    paths:
+      - .github/workflows/sello.yml
+      - herramientas/sello_semanal.py
+      - data/sello/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sello-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+
+jobs:
+  sello:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      TZ: America/Bogota
+      PYTHONPATH: src
+      EN_SECO: ${{ github.event_name == 'pull_request' && '--en-seco' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"   # el entorno del primer sello
+      - name: ¿Ya hay sello esta semana?
+        id: semana
+        run: echo "hay=$(python herramientas/sello_de_la_semana.py --existe)" >> "$GITHUB_OUTPUT"
+      - name: Instalar
+        if: steps.semana.outputs.hay == 'no' || env.EN_SECO != ''
+        run: pip install -e . -c requirements-prueba-multidivisa.txt
+      - name: Sellar
+        if: steps.semana.outputs.hay == 'no' || env.EN_SECO != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/al_dia/raw
+          cp data/sello/*.xlsx data/al_dia/raw/
+          cp data/sello/politica_banrep.json data/al_dia/
+          python herramientas/sello_semanal.py $EN_SECO
+      - name: Comprobar que la semana no quedó sin sello
+        if: github.event_name != 'pull_request'
+        run: python herramientas/sello_de_la_semana.py --exigir
