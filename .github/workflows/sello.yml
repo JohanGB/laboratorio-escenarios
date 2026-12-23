@@ -41,6 +41,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13.18"   # el entorno del primer sello
+      - name: Comprobar el permiso de subida (no sube nada)
+        if: github.event_name != 'pull_request'
+        run: git push --dry-run origin main
       - name: ¿Ya hay sello esta semana?
         id: semana
         run: echo "hay=$(python herramientas/sello_de_la_semana.py --existe)" >> "$GITHUB_OUTPUT"
@@ -56,6 +59,19 @@ jobs:
           cp data/sello/*.xlsx data/al_dia/raw/
           cp data/sello/politica_banrep.json data/al_dia/
           python herramientas/sello_semanal.py $EN_SECO
+      - name: Ensayo del cálculo en una carpeta temporal (solo en un PR; se descarta)
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p "$RUNNER_TEMP/ensayo/data" && cp -r data/al_dia "$RUNNER_TEMP/ensayo/data/"
+          python - <<'FIN'
+          import json, os
+          from datetime import date
+          from laboratorio.pronostico import sellos as S
+          raiz = os.environ["RUNNER_TEMP"] + "/ensayo"
+          s = json.loads(S.sellar(raiz, hoy=date(2026, 12, 28), commit=False).read_text(encoding="utf-8"))
+          print("ensayo:", s["hash_entorno"], s["primer_dia_habil"], list(s["divisas"]))
+          assert len(s["divisas"]) == 7
+          FIN
       - name: Comprobar que la semana no quedó sin sello
         if: github.event_name != 'pull_request'
         run: python herramientas/sello_de_la_semana.py --exigir
