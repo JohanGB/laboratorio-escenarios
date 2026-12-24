@@ -2,6 +2,8 @@
 
 **Español** · [English](README.en.md) · [Portafolio](https://johangb.github.io)
 
+[![La historia del proyecto: qué es, cómo funciona y a qué se llegó](docs/historia.png)](https://johangb.github.io/proyectos/vektor-fx.html)
+
 **[Abrir la página](https://johangb.github.io/demo/vektor-fx.html)**: el rango de cada divisa, la comparación de estrategias y el semáforo de evidencia.
 
 [![Página de Vektor FX: rango del euro a 21 días hábiles](web/captura.png)](https://johangb.github.io/demo/vektor-fx.html)

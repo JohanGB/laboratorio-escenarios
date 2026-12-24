@@ -2,6 +2,8 @@
 
 [Español](README.md) · **English** · In the [portfolio](https://johangb.github.io/en/) it appears as **Vektor FX**.
 
+[![The story of the project: what it is, how it works and where it got to](docs/historia.en.png)](https://johangb.github.io/en/projects/vektor-fx.html)
+
 **[Open the page](https://johangb.github.io/demo/vektor-fx.html)** (in Spanish): each currency's range, the strategy comparison and the evidence traffic light.
 
 A portfolio project that uses the TRM (Colombian pesos per US dollar, the official daily rate)
